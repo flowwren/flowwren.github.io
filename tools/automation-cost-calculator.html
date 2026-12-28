@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automation Cost Calculator: Zapier vs Make vs n8n (2026) — Flowwren</title>
+  <meta name="description" content="Free live calculator: compare your monthly and annual automation bill on Zapier, Make.com, n8n Cloud and self-hosted n8n at your own monthly runs and steps. Pricing checked 27 Dec 2026, with every counting rule and assumption shown.">
+  <link rel="canonical" href="https://flowwren.github.io/tools/automation-cost-calculator.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="Automation Cost Calculator: Zapier vs Make vs n8n (2026)">
+  <meta property="og:description" content="Enter your monthly runs and actions. See Zapier, Make.com, n8n Cloud and self-hosted n8n side by side — monthly, annual and maximum savings.">
+  <meta property="og:url" content="https://flowwren.github.io/tools/automation-cost-calculator.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automation Cost Calculator: Zapier vs Make vs n8n (2026)">
+  <meta name="twitter:description" content="Live cost comparison for your own monthly runs and steps — pricing checked 27 Dec 2026.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="calculator.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["WebApplication", "SoftwareApplication"],
+        "@id": "https://flowwren.github.io/tools/automation-cost-calculator.html#app",
+        "name": "Flowwren Automation Cost Calculator",
+        "url": "https://flowwren.github.io/tools/automation-cost-calculator.html",
+        "description": "A free browser-based calculator that compares the monthly and annual list cost of Zapier Professional, Make.com Core, n8n Cloud and self-hosted n8n Community Edition for the same workflow volume, using pricing checked on 27 December 2026.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "dateModified": "2026-12-27",
+        "author": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/about.html" },
+        "publisher": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "featureList": [
+          "Compare Zapier Professional, Make.com Core, n8n Cloud and self-hosted n8n",
+          "Monthly runs from 100 to 50,000 and 1 to 15 actions per run",
+          "Optional AI step and self-hosting toggles",
+          "Annual billing and monthly billing prices",
+          "Monthly and annual cost bars plus maximum annual savings"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/tools/automation-cost-calculator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is the automation cost calculator?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is an estimate built from vendor list prices checked on 27 December 2026: Zapier Professional task tiers, Make Free/Core credit tiers, n8n Cloud Starter and Pro, and Hetzner's CX23 VPS list price (€5.49/month net, November 2026). It applies each vendor's published counting rules and excludes tax, seats, overage, LLM API fees and your own upkeep time. Prices change — verify current pricing at the vendor's checkout before you buy." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Make count one more unit per run than Zapier?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Zapier counts each successful app action as one task and charges zero tasks for triggers and built-in filter/formatter steps. Make counts every module run as one credit, including the trigger — one credit per run or check even when nothing new is found — while routers, filters and error-handler directives are free. So on the same 4-action workflow, Zapier bills 4 tasks per run and Make bills 5 credits per run." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the n8n Cloud price stay flat when runs go up and down?",
+            "acceptedAnswer": { "@type": "Answer", "text": "n8n charges one execution per whole workflow run, no matter how many steps or nodes run inside it. A 15-step flow is still one execution, so the number of actions per run does not change the n8n bill or its plan tier — only the monthly number of runs does. Starter covers 2,500 executions (€20/month annual, €24 monthly) and Pro covers 10,000 (€50 annual, €60 monthly)." }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens above the largest plan tier in the calculator?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Above the largest self-serve tier we verified — 50,000 tasks on Zapier Professional, 150,000 credits on Make Core and 10,000 executions on n8n Cloud Pro — the calculator marks the number Est. and scales the top tier's blended rate linearly. It is a rough guide, not a quote: contact each vendor for the next tier (n8n's support pages mention a 50,000-execution Cloud Pro-2 plan, and Enterprise is by quote)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the calculator include AI model fees and taxes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The AI step toggle only adjusts each platform's own unit meter (Zapier +3 tasks for an advanced AI by Zapier step, Make +1 credit). LLM API fees, taxes/VAT, extra seats, overage charges and the cost of your time running a server are not included. EUR prices are shown in euros; the USD equivalent uses an editable €1 = $1.07 assumption for comparison only." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://flowwren.github.io/#tools" },
+          { "@type": "ListItem", "position": 3, "name": "Automation Cost Calculator", "item": "https://flowwren.github.io/tools/automation-cost-calculator.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="automation-cost-calculator.html" aria-current="page">Calculator</a>
+        <a href="templates.html">Templates</a>
+        <a href="email-scripts.html">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#tools">Tools</a><span aria-hidden="true">/</span>
+          <span>Automation Cost Calculator</span>
+        </nav>
+        <p class="kicker">Free tool · Pricing checked 27 Dec 2026</p>
+        <h1>Automation Cost Calculator</h1>
+        <p>Enter your monthly runs and actions per run. See what the same workflow costs on Zapier, Make.com, n8n Cloud and self-hosted n8n — monthly, annually and in maximum savings — using each vendor’s own counting rules.</p>
+      </header>
+
+      <div class="verify-box" role="note" aria-label="Verification details">
+        <span><b>Pricing checked</b> 27 Dec 2026</span>
+        <span><b>Vendor pages</b> make.com/en/pricing · zapier.com/pricing · zapier.com/pricing/rates · n8n.io/pricing · support.n8n.io</span>
+        <span><b>Hands-on test</b> Not claimed — pricing math from official pages</span>
+      </div>
+      <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links on this page may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+
+      <section class="calc-section" aria-label="Automation cost calculator">
+        <div class="calc-layout">
+          <form class="calc-panel" id="calc-form" novalidate>
+            <h2>Your workflow</h2>
+            <p class="calc-sub">All math runs in your browser. Nothing is sent anywhere.</p>
+
+            <div class="calc-field">
+              <label for="runs-input"><span>Workflow runs per month</span><span class="field-value">100–50,000</span></label>
+              <div class="range-row">
+                <input type="range" id="runs-range" min="100" max="50000" step="100" value="1000" aria-label="Workflow runs per month slider">
+                <input type="number" id="runs-input" min="100" max="50000" step="100" value="1000" inputmode="numeric" aria-label="Workflow runs per month">
+              </div>
+              <div class="preset-row" role="group" aria-label="Common volumes">
+                <button class="preset-btn" type="button" data-preset="100" aria-pressed="false">100</button>
+                <button class="preset-btn" type="button" data-preset="1000" aria-pressed="true">1,000</button>
+                <button class="preset-btn" type="button" data-preset="5000" aria-pressed="false">5,000</button>
+                <button class="preset-btn" type="button" data-preset="10000" aria-pressed="false">10,000</button>
+                <button class="preset-btn" type="button" data-preset="50000" aria-pressed="false">50,000</button>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label for="actions-input"><span>Actions per run (after the trigger)</span><span class="field-value">1–15</span></label>
+              <div class="range-row">
+                <input type="range" id="actions-range" min="1" max="15" step="1" value="4" aria-label="Actions per run slider">
+                <input type="number" id="actions-input" min="1" max="15" step="1" value="4" inputmode="numeric" aria-label="Actions per run">
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <span class="field-label" id="billing-label">Billing</span>
+              <div class="segmented" role="group" aria-labelledby="billing-label">
+                <button type="button" data-billing="annual" aria-pressed="true">Annual (cheaper)</button>
+                <button type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
+              </div>
+            </div>
+
+            <label class="toggle-row" for="ai-toggle">
+              <input type="checkbox" id="ai-toggle">
+              <span><strong>One AI step per run</strong><small>Zapier +3 tasks (advanced AI step; standard is 1, premium 5) · Make +1 credit · n8n keeps the same execution, but your LLM API fee is extra.</small></span>
+            </label>
+            <label class="toggle-row" for="selfhost-toggle">
+              <input type="checkbox" id="selfhost-toggle" checked>
+              <span><strong>I can self-host n8n on a VPS</strong><small>€0 Community Edition software + Hetzner CX23 VPS at €5.49/mo net (Nov 2026 list, before backups/IPv4/VAT). Your upkeep time is not costed.</small></span>
+            </label>
+
+            <div class="fx-row">
+              <label for="fx-input">€1 = $</label>
+              <input type="number" id="fx-input" min="0.5" max="3" step="0.01" value="1.07" inputmode="decimal">
+              <span>for comparison only — edit to your card’s rate</span>
+            </div>
+          </form>
+
+          <div class="calc-results">
+            <div class="savings-card">
+              <div class="stat-label">Maximum annual savings</div>
+              <div class="savings-value" id="savings-value">$998</div>
+              <p class="savings-detail" id="savings-detail">Loading the estimate…</p>
+              <div class="savings-sub" id="savings-sub"></div>
+            </div>
+
+            <div class="result-card">
+              <h2>Monthly &amp; annual cost by tool</h2>
+              <p class="result-note" id="calc-mix">1,000 runs/mo × 4 actions → 4,000 Zapier tasks, 5,000 Make credits, 1,000 n8n executions</p>
+              <div class="bars" aria-live="polite">
+                <div class="bar-item" data-tool="zapier">
+                  <div class="bar-top">
+                    <div class="bar-name">Zapier <small data-out="plan">Zapier Professional · 5,000-task tier</small> <span data-out="badges"></span></div>
+                    <div class="bar-price" data-out="price">$89/mo · $1,068/yr</div>
+                  </div>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill" data-out="fill" style="width:100%"></div></div>
+                  <div class="bar-bottom">
+                    <span data-out="units">4,000 tasks/mo</span>
+                    <span data-out="usd">billed in USD</span>
+                    <a class="bar-cta" href="https://zapier.com/" data-aff="zapier" target="_blank" rel="noopener">Try Zapier ↗</a>
+                  </div>
+                </div>
+
+                <div class="bar-item" data-tool="make">
+                  <div class="bar-top">
+                    <div class="bar-name">Make.com <small data-out="plan">Make Core · 10,000-credit tier</small> <span data-out="badges"></span></div>
+                    <div class="bar-price" data-out="price">$12/mo · $144/yr</div>
+                  </div>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill" data-out="fill" style="width:13%"></div></div>
+                  <div class="bar-bottom">
+                    <span data-out="units">5,000 credits/mo</span>
+                    <span data-out="usd">billed in USD</span>
+                    <a class="bar-cta" href="https://www.make.com/en/register" data-aff="make" target="_blank" rel="noopener">Try Make.com ↗</a>
+                  </div>
+                </div>
+
+                <div class="bar-item" data-tool="n8n-cloud">
+                  <div class="bar-top">
+                    <div class="bar-name">n8n Cloud <small data-out="plan">n8n Cloud Starter · 2,500 executions</small> <span data-out="badges"></span></div>
+                    <div class="bar-price" data-out="price">€20/mo · €240/yr</div>
+                  </div>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill" data-out="fill" style="width:24%"></div></div>
+                  <div class="bar-bottom">
+                    <span data-out="units">1,000 executions/mo</span>
+                    <span data-out="usd">≈ $21.40/mo in USD</span>
+                    <a class="bar-cta" href="https://n8n.io/" data-aff="n8n" target="_blank" rel="noopener">Try n8n Cloud ↗</a>
+                  </div>
+                </div>
+
+                <div class="bar-item" data-tool="n8n-self">
+                  <div class="bar-top">
+                    <div class="bar-name">n8n Self-hosted <small data-out="plan">n8n Community Edition + Hetzner CX23 VPS</small> <span data-out="badges"></span></div>
+                    <div class="bar-price" data-out="price">€5.49/mo · €65.88/yr</div>
+                  </div>
+                  <div class="bar-track" aria-hidden="true"><div class="bar-fill" data-out="fill" style="width:7%"></div></div>
+                  <div class="bar-bottom">
+                    <span data-out="units">1 execution per run, no cap</span>
+                    <span data-out="usd">≈ $5.87/mo in USD</span>
+                    <a class="bar-cta" href="https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose" target="_blank" rel="noopener">Self-host docs ↗</a>
+                  </div>
+                </div>
+              </div>
+              <p class="assume-note"><strong>Estimate — verify current pricing before purchase.</strong> List prices, before tax, checked 27 Dec 2026. Tiers above the largest verified self-serve plan are marked <span class="badge est">Est.</span> and scale the top tier’s blended rate. EUR→USD uses the editable assumption above and is for comparing rows only — n8n bills in euros.</p>
+            </div>
+
+            <div class="tool-cta-card">
+              <div>
+                <p class="kicker">Next step</p>
+                <h2>Now build it for free</h2>
+                <p>Grab a starter workflow JSON, the Make onboarding checklist, and paste-ready invoice and onboarding emails — then check off the 5-minute setup list.</p>
+              </div>
+              <div class="tool-cta-links">
+                <a class="btn primary" href="templates.html">Free templates ↓</a>
+                <a class="btn" href="email-scripts.html">Email workbench →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <div class="prose">
+          <noscript>
+            <div class="callout note">
+              <span class="callout-label">JavaScript is off</span>
+              <p>The live calculator needs JavaScript. The full tier tables are printed below so you can price your workflow by hand.</p>
+            </div>
+          </noscript>
+
+          <h2 id="how-it-counts">How the calculator counts your workflow</h2>
+          <p>Zapier, Make and n8n meter different things — that is why sticker prices lie. The calculator applies the same counting rules used in our guides, checked against each vendor’s rate page on <strong>27 Dec 2026</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Counting rules from each vendor’s pricing and rate pages, checked 27 Dec 2026.</caption>
+              <thead>
+                <tr><th>Event in the workflow</th><th>Zapier</th><th>Make.com</th><th>n8n Cloud</th><th>n8n self-hosted</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Trigger fires (new row, webhook, schedule)</td><td><strong>0 tasks</strong></td><td><strong>1 credit</strong> per run or check</td><td>Part of 1 execution</td><td>Part of 1 execution</td></tr>
+                <tr><td>Each action in an app</td><td><strong>1 task</strong></td><td><strong>1 credit</strong></td><td>Part of 1 execution</td><td>Part of 1 execution</td></tr>
+                <tr><td>Filter / router / formatter</td><td><strong>0 tasks</strong></td><td><strong>0 credits</strong></td><td>Part of 1 execution</td><td>Part of 1 execution</td></tr>
+                <tr><td>One AI step</td><td><strong>+3 tasks</strong> (1 standard · 3 advanced · 5 premium)</td><td><strong>+1 credit</strong> (AI Provider features may use more)</td><td>Same execution; LLM API fee separate</td><td>Same execution; LLM API key separate</td></tr>
+                <tr><td>Whole workflow run</td><td>Sum of actions = tasks</td><td>Sum of module actions = credits</td><td><strong>1 execution</strong>, any step count</td><td><strong>1 execution</strong>, no cap</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">So a 4-action workflow is <strong>4 tasks</strong> per run on Zapier, <strong>5 credits</strong> per run on Make (the trigger counts) and <strong>1 execution</strong> per run on n8n.</p>
+
+          <h2 id="tiers">The tier tables behind the math (checked 27 Dec 2026)</h2>
+          <h3>Zapier Professional — tasks per month</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Zapier Professional, USD list prices before tax. “Monthly billing” is the pay-monthly price for the same task tier.</caption>
+              <thead><tr><th>Tasks included / mo</th><th class="num">Annual billing ($/mo)</th><th class="num">Monthly billing ($/mo)</th></tr></thead>
+              <tbody>
+                <tr><td>750</td><td class="num">$19.99</td><td class="num">$29.99</td></tr>
+                <tr><td>2,000</td><td class="num">$49</td><td class="num">$73.50</td></tr>
+                <tr><td>5,000</td><td class="num">$89</td><td class="num">$133.50</td></tr>
+                <tr><td>10,000</td><td class="num">$129</td><td class="num">$193.50</td></tr>
+                <tr><td>50,000</td><td class="num">$289</td><td class="num">$433.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Zapier Free (100 tasks, two-step Zaps only) is shown only when the workflow has 1 action and no more than 100 runs. Zapier also sells 1,500-task and larger tiers; above 50,000 tasks the calculator marks the figure <strong>Est.</strong> — ask Zapier for a quote. <a href="https://zapier.com/pricing" rel="noopener" target="_blank">zapier.com/pricing</a> · <a href="https://zapier.com/pricing/rates" rel="noopener" target="_blank">zapier.com/pricing/rates</a></p>
+
+          <h3>Make Free &amp; Core — credits per month</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Make.com credit tiers, USD list prices before tax. Make Free also allows only 2 active scenarios and a 15-minute minimum interval.</caption>
+              <thead><tr><th>Credits included / mo</th><th>Plan</th><th class="num">Annual billing ($/mo)</th><th class="num">Monthly billing ($/mo)</th></tr></thead>
+              <tbody>
+                <tr><td>1,000</td><td>Free</td><td class="num">$0</td><td class="num">$0</td></tr>
+                <tr><td>10,000</td><td>Core</td><td class="num">$12</td><td class="num">$16</td></tr>
+                <tr><td>20,000</td><td>Core</td><td class="num">$21</td><td class="num">$28</td></tr>
+                <tr><td>40,000</td><td>Core</td><td class="num">$38</td><td class="num">$51</td></tr>
+                <tr><td>80,000</td><td>Core</td><td class="num">$72</td><td class="num">$97</td></tr>
+                <tr><td>150,000</td><td>Core</td><td class="num">$129</td><td class="num">$175</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Make’s credit slider has stops between these rows — confirm the exact amount at checkout. Above 150,000 credits the calculator marks the figure <strong>Est.</strong> <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a></p>
+
+          <h3>n8n Cloud — executions per month</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>n8n Cloud plans hosted by n8n, EUR list prices before tax. One run of a whole workflow = one execution.</caption>
+              <thead><tr><th>Executions included / mo</th><th>Plan</th><th class="num">Annual billing (€/mo)</th><th class="num">Monthly billing (€/mo)</th></tr></thead>
+              <tbody>
+                <tr><td>2,500</td><td>Starter</td><td class="num">€20</td><td class="num">€24</td></tr>
+                <tr><td>10,000</td><td>Pro</td><td class="num">€50</td><td class="num">€60</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Above 10,000 executions n8n quotes larger Cloud plans separately — n8n’s help center (updated 7 Dec 2026) names a Cloud Pro-2 plan at 50,000 executions and Enterprise is by quote. The calculator marks anything above 10,000 <strong>Est.</strong> and scales the Pro blended rate (€5 per 1,000 executions). The Business plan (€667/mo annual, €800 monthly, 40,000 executions) is self-hosted only. <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a> · <a href="https://support.n8n.io/article/can-i-add-more-executions" rel="noopener" target="_blank">support.n8n.io</a></p>
+
+          <h3>n8n Community Edition (self-hosted) — €0 software + server</h3>
+          <p>The Community Edition is free to self-host for internal business use under Sustainable Use License, with no execution cap. You pay for the server: a 2 vCPU / 4 GB / 40 GB VPS such as Hetzner’s CX23 was listed at <strong>€5.49/month net</strong> in the EU in November 2026 (plus optional backups +20%, IPv4 and VAT). If you already run a server, the marginal cost is €0 — but updates, backups, OAuth re-consent and uptime are your time.</p>
+
+          <h2 id="assumptions">Assumptions — read these</h2>
+          <ul>
+            <li><strong>One workflow</strong>: one trigger plus the number of actions you pick, run the number of times you pick. Pricing several workflows? Add up all their monthly runs and use the total.</li>
+            <li><strong>Zapier</strong> uses Professional prices. Triggers and built-in Filter/Formatter steps are 0 tasks; an advanced AI by Zapier step adds 3 tasks.</li>
+            <li><strong>Make</strong> counts the trigger as 1 credit, so credits = actions + 1. Routers and filters are free. Make Free appears when the workflow fits in 1,000 credits.</li>
+            <li><strong>AI step</strong>: one AI step per run (+3 Zapier tasks, +1 Make credit, same n8n execution). LLM API fees are not included for any option.</li>
+            <li><strong>Annual billing</strong> = 12 × the monthly-billing price. Prices are list prices before tax; extra seats, overage, marketplace fees and taxes are not included.</li>
+            <li><strong>Currency</strong>: n8n prices are in euros. The USD equivalent uses the editable <strong>€1 = $1.07</strong> assumption (xe.com mid-market, 27 Dec 2026) for comparison only.</li>
+            <li><strong>Above the largest verified self-serve tier</strong> (Zapier 50,000 tasks · Make 150,000 credits · n8n Cloud 10,000 executions): the <span class="badge est">Est.</span> figure scales the top tier’s blended rate linearly. It is a rough guide, not a quote.</li>
+            <li><strong>This is an estimate.</strong> Verify current pricing before you buy — the vendor’s checkout is the only price that counts.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>How accurate is the automation cost calculator?</summary>
+            <div class="faq-body"><p>It is an estimate built from vendor list prices checked on 27 December 2026: Zapier Professional task tiers, Make Free/Core credit tiers, n8n Cloud Starter and Pro, and Hetzner’s CX23 VPS list price (€5.49/month net, November 2026). It applies each vendor’s published counting rules and excludes tax, seats, overage, LLM API fees and your own upkeep time. Prices change — verify current pricing at the vendor’s checkout before you buy.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Why does Make count one more unit per run than Zapier?</summary>
+            <div class="faq-body"><p>Zapier counts each successful app action as one task and charges zero tasks for triggers and built-in filter/formatter steps. Make counts every module run as one credit, including the trigger — one credit per run or check even when nothing new is found — while routers, filters and error-handler directives are free. So on the same 4-action workflow, Zapier bills 4 tasks per run and Make bills 5 credits per run.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Why does the n8n Cloud price stay flat when runs go up and down?</summary>
+            <div class="faq-body"><p>n8n charges one execution per whole workflow run, no matter how many steps or nodes run inside it. A 15-step flow is still one execution, so the number of actions per run does not change the n8n bill or its plan tier — only the monthly number of runs does. Starter covers 2,500 executions (€20/month annual, €24 monthly) and Pro covers 10,000 (€50 annual, €60 monthly).</p></div>
+          </details>
+          <details class="faq">
+            <summary>What happens above the largest plan tier in the calculator?</summary>
+            <div class="faq-body"><p>Above the largest self-serve tier we verified — 50,000 tasks on Zapier Professional, 150,000 credits on Make Core and 10,000 executions on n8n Cloud Pro — the calculator marks the number Est. and scales the top tier’s blended rate linearly. It is a rough guide, not a quote: contact each vendor for the next tier (n8n’s support pages mention a 50,000-execution Cloud Pro-2 plan, and Enterprise is by quote).</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does the calculator include AI model fees and taxes?</summary>
+            <div class="faq-body"><p>No. The AI step toggle only adjusts each platform’s own unit meter (Zapier +3 tasks for an advanced AI by Zapier step, Make +1 credit). LLM API fees, taxes/VAT, extra seats, overage charges and the cost of your time running a server are not included. EUR prices are shown in euros; the USD equivalent uses an editable €1 = $1.07 assumption for comparison only.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources (all checked 27 December 2026)</h2>
+            <ol>
+              <li>Zapier pricing — Professional/Team plans, task tiers — <a href="https://zapier.com/pricing" rel="noopener" target="_blank">zapier.com/pricing</a></li>
+              <li>Zapier task usage rates — app actions 1 task; triggers &amp; built-in tools 0 tasks; AI steps 1/3/5 tasks — <a href="https://zapier.com/pricing/rates" rel="noopener" target="_blank">zapier.com/pricing/rates</a></li>
+              <li>Make.com pricing — Free 1,000 credits / Core / Pro / Teams, credit definition — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a></li>
+              <li>Make Help — operations/credits reference and extra credits — <a href="https://help.make.com/operations" rel="noopener" target="_blank">help.make.com/operations</a></li>
+              <li>n8n pricing — Cloud Starter €20/€24 (2,500), Pro €50/€60 (10,000), Business self-hosted €667/€800 (40,000), Community Edition — <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a></li>
+              <li>n8n Help Center — Cloud plans and execution limits (Cloud Pro-2 50,000; extra executions €2 per 1,000 on monthly Pro-2) — <a href="https://support.n8n.io/article/can-i-add-more-executions" rel="noopener" target="_blank">support.n8n.io</a></li>
+              <li>n8n Community license (Sustainable Use License) — <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io/n8n-community-license</a></li>
+              <li>Hetzner Cloud price list (CX23 €5.49/mo net, Nov 2026) — <a href="https://cloudtally.eu/hetzner-cloud-prices" rel="noopener" target="_blank">cloudtally.eu/hetzner-cloud-prices</a> (third-party tracker of Hetzner list prices)</li>
+              <li>EUR→USD mid-market rate (€1 ≈ $1.0726, 27 Dec 2026, rounded to 1.07) — <a href="https://www.xe.com/currencyconverter/convert/?Amount=1&amp;From=EUR&amp;To=USD" rel="noopener" target="_blank">xe.com</a></li>
+            </ol>
+            <p class="src-note">Method: desk research against official pricing pages and rate cards. All figures are our arithmetic on list prices, excluding tax; USD and EUR are not converted by the vendors. Higher-tier slider prices, overage rules and exchange rates change — confirm at checkout.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>Calculator built from the same verified tier tables as our pricing guides. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Read the math behind each number</h2>
+        <div class="related-grid">
+          <a class="related-card" href="../articles/make-vs-zapier-small-business.html">
+            <span class="cat-chip compare">Comparisons</span>
+            <strong>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</strong>
+            <span>12 min · Tasks vs credits vs executions</span>
+          </a>
+          <a class="related-card" href="../articles/automate-invoice-reminders-n8n.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</strong>
+            <span>11 min · 4-stage ladder + starter JSON</span>
+          </a>
+          <a class="related-card" href="../articles/free-zapier-alternative-self-hosted.html">
+            <span class="cat-chip alternatives">Alternatives</span>
+            <strong>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</strong>
+            <span>14 min · Licenses, limits and hidden costs</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="templates.html">Free templates</a></li>
+            <li><a href="email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

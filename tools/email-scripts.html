@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Scripts Workbench: Invoice Reminders &amp; Onboarding — Flowwren</title>
+  <meta name="description" content="Free copy-paste email scripts for small teams: a 4-stage invoice reminder ladder (D+0, D+3, D+7, D+14) in Friendly or Firm tone, 3 client onboarding welcome emails, and a 5-minute workflow setup checklist saved in your browser. Variables fill in live; one-click copy.">
+  <link rel="canonical" href="https://flowwren.github.io/tools/email-scripts.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="Email Scripts Workbench: Invoice Reminders &amp; Onboarding">
+  <meta property="og:description" content="Paste-ready invoice reminder emails (4 stages, Friendly or Firm), 3 onboarding welcome emails and a saved 5-minute setup checklist — free, in your browser.">
+  <meta property="og:url" content="https://flowwren.github.io/tools/email-scripts.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Email Scripts Workbench: Invoice Reminders &amp; Onboarding">
+  <meta name="twitter:description" content="4-stage invoice reminders, 3 onboarding emails, 1-click copy and a saved setup checklist.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="workbench.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["WebApplication", "SoftwareApplication"],
+        "@id": "https://flowwren.github.io/tools/email-scripts.html#app",
+        "name": "Flowwren Email Scripts Workbench",
+        "url": "https://flowwren.github.io/tools/email-scripts.html",
+        "description": "A free browser-based workbench with a 4-stage invoice reminder email ladder in Friendly or Firm tone, three client onboarding welcome emails, live variable substitution, one-click copy, and a 5-minute workflow setup checklist stored in the browser.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "dateModified": "2026-12-27",
+        "author": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/about.html" },
+        "publisher": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "featureList": [
+          "4-stage invoice reminder emails (D+0, D+3, D+7, D+14) in Friendly or Firm tone",
+          "3 client onboarding welcome emails (day 0, day 1, week 1)",
+          "Live variable substitution for {Client}, {Amount}, {DueDate}, {PayLink} and more",
+          "One-click copy for every subject line and body",
+          "5-Minute Workflow Setup checklist saved in browser localStorage"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/tools/email-scripts.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use these email scripts for free in my business?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Copy them, edit them and use them for your own business with no attribution required. The only limits: do not resell the pack as your own template product, and check that the wording fits your client contract and local rules before sending." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the invoice reminder stages match the n8n workflow?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Friendly ladder follows the same four stages as the Code node in our n8n invoice reminder workflow: the due date (D+0), then 3, 7 and 14 days overdue. If you want to automate it, download the JSON starter workflow from the templates page and paste these emails in place of the built-in copy." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the 5-Minute Workflow Setup checklist saved if I close the tab?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The ticked boxes are stored in your browser's localStorage under the key flowwren-workbench-checklist, on your device only. It is never sent to Flowwren, and clearing your browser's site data resets it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the client information I type into the variables leave my browser?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The variable fields only fill the previews on this page. There are no network requests, no cookies and no analytics on Flowwren; nothing you type in the variable boxes is saved or transmitted — only the checklist tick state is stored locally." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the Firm-tone emails legal advice?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. They are plain business emails. A final notice that mentions pausing work or referring an invoice for collection should match your contract and the rules where you and your client operate — check both, or ask a professional, before you use it." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://flowwren.github.io/#tools" },
+          { "@type": "ListItem", "position": 3, "name": "Email Scripts Workbench", "item": "https://flowwren.github.io/tools/email-scripts.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="automation-cost-calculator.html">Calculator</a>
+        <a href="templates.html">Templates</a>
+        <a href="email-scripts.html" aria-current="page">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#tools">Tools</a><span aria-hidden="true">/</span>
+          <span>Email Scripts Workbench</span>
+        </nav>
+        <p class="kicker">Free workbench · No sign-up</p>
+        <h1>Email Scripts Workbench</h1>
+        <p>Fill in your client, amount and dates once. Every script below updates as you type — then copy the subject and body with one click. Invoice reminders (4 stages, Friendly or Firm), onboarding welcome emails (3 emails) and a setup checklist that remembers your progress.</p>
+      </header>
+
+      <div class="verify-box" role="note" aria-label="Verification details">
+        <span><b>Copy status</b> Original Flowwren scripts — edit to fit your contract</span>
+        <span><b>Linked workflows</b> n8n invoice reminders · Make.com onboarding · Kit sequences</span>
+        <span><b>Privacy</b> No network requests · nothing you type is saved or sent</span>
+      </div>
+      <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links on this page may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+
+      <!-- ============ 1. VARIABLES ============ -->
+      <section class="wb-vars" id="variables" aria-labelledby="vars-title">
+        <div class="section-head" style="margin-bottom:12px">
+          <div>
+            <p class="kicker">Step 1 · Your details</p>
+            <h2 id="vars-title">Fill in the variables once</h2>
+            <p>Every <code>{Token}</code> in the scripts below is replaced as you type. Nothing leaves your browser. Leave a field as it is to try the examples.</p>
+          </div>
+        </div>
+        <div class="wb-var-grid">
+          <div class="wb-var">
+            <label for="var-Client">Client <code>{Client}</code></label>
+            <input type="text" id="var-Client" data-var="Client" value="Jordan at Acme Studio" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-InvoiceNo">Invoice number <code>{InvoiceNo}</code></label>
+            <input type="text" id="var-InvoiceNo" data-var="InvoiceNo" value="INV-2026-001" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-Amount">Amount <code>{Amount}</code></label>
+            <input type="text" id="var-Amount" data-var="Amount" value="$1,200.00" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-DueDate">Due date <code>{DueDate}</code></label>
+            <input type="text" id="var-DueDate" data-var="DueDate" value="12 Dec 2026" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-PayLink">Payment link <code>{PayLink}</code></label>
+            <input type="text" id="var-PayLink" data-var="PayLink" value="https://pay.example.com/invoice/inv-2026-001" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-Service">Service you deliver <code>{Service}</code></label>
+            <input type="text" id="var-Service" data-var="Service" value="the brand identity package" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-KickoffDate">Kickoff date <code>{KickoffDate}</code></label>
+            <input type="text" id="var-KickoffDate" data-var="KickoffDate" value="Monday 5 Jan, 10:00" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="wb-var">
+            <label for="var-Sender">Your name / signature <code>{Sender}</code></label>
+            <input type="text" id="var-Sender" data-var="Sender" value="Alex at Studio North" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <p class="small muted" style="margin:12px 0 0">Square-bracket items like <code>[date]</code> are left for you to fill in per client. Prefer no variables? Just type the real values — the previews copy exactly what you see.</p>
+      </section>
+
+      <!-- ============ 2. INVOICE REMINDERS ============ -->
+      <section class="wb-section" id="invoice-reminders" aria-labelledby="invoice-title">
+        <div class="section-head" style="margin-bottom:12px">
+          <div>
+            <p class="kicker">Step 2 · Invoice reminders</p>
+            <h2 id="invoice-title">4-stage invoice reminder ladder — D+0 · D+3 · D+7 · D+14</h2>
+            <p>One polite nudge per stage: on the due date, then 3, 7 and 14 days overdue. Pick a tone — all four stages switch together. These match the stages in the <a href="../articles/automate-invoice-reminders-n8n.html">n8n invoice reminder workflow</a>.</p>
+          </div>
+        </div>
+
+        <div class="tone-row">
+          <span class="tone-label" id="tone-label">Tone</span>
+          <div class="segmented" role="group" aria-labelledby="tone-label">
+            <button type="button" data-tone-btn="friendly" aria-pressed="true">Friendly</button>
+            <button type="button" data-tone-btn="firm" aria-pressed="false">Firm</button>
+          </div>
+          <span class="muted small">Friendly for most invoices; Firm when the due date has already slipped before.</span>
+        </div>
+
+        <!-- Friendly D+0 -->
+        <article class="script-card" data-tone="friendly" data-script="inv-friendly-d0" aria-labelledby="inv-friendly-d0-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 1 · D+0 · Due date · Friendly</span>
+              <h3 id="inv-friendly-d0-title">Due-date nudge</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Quick reminder: invoice {InvoiceNo} is due today</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+Just a friendly reminder that invoice {InvoiceNo} for {Amount} is due today ({DueDate}).
+
+You can pay in one click here: {PayLink}
+
+If you've already sent the payment, please ignore this note — and thank you.
+
+Best,
+{Sender}</pre>
+        </article>
+
+        <!-- Friendly D+3 -->
+        <article class="script-card" data-tone="friendly" data-script="inv-friendly-d3" aria-labelledby="inv-friendly-d3-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 2 · D+3 · 3 days overdue · Friendly</span>
+              <h3 id="inv-friendly-d3-title">Gentle follow-up</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Following up: invoice {InvoiceNo} is 3 days past due</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+I hope everything is going well. A quick follow-up: invoice {InvoiceNo} for {Amount} was due on {DueDate} and is now 3 days past due.
+
+Pay here: {PayLink}
+
+If anything on the invoice looks off, just reply and I'll fix it today.
+
+Thanks,
+{Sender}</pre>
+        </article>
+
+        <!-- Friendly D+7 -->
+        <article class="script-card" data-tone="friendly" data-script="inv-friendly-d7" aria-labelledby="inv-friendly-d7-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 3 · D+7 · 7 days overdue · Friendly</span>
+              <h3 id="inv-friendly-d7-title">Check-in and offer help</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Invoice {InvoiceNo} is 7 days past due — can we help?</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+Invoice {InvoiceNo} for {Amount} is now 7 days past due (due date: {DueDate}).
+
+You can settle it here: {PayLink}
+
+Is there anything blocking the payment — a missing PO number, a question about the work, or a cash-flow timing issue? Reply to this email and let's sort it out.
+
+Best,
+{Sender}</pre>
+        </article>
+
+        <!-- Friendly D+14 -->
+        <article class="script-card" data-tone="friendly" data-script="inv-friendly-d14" aria-labelledby="inv-friendly-d14-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 4 · D+14 · 14+ days overdue · Friendly</span>
+              <h3 id="inv-friendly-d14-title">Final reminder</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Final notice: invoice {InvoiceNo} (14+ days overdue)</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+This is a final reminder that invoice {InvoiceNo} for {Amount} is now more than 14 days past due (due date: {DueDate}).
+
+Please pay {Amount} here: {PayLink}
+
+If you would like to arrange a payment plan, or there is a problem with the invoice, reply to this email today so we can agree on the next step. After this notice, work on the account may be paused until the balance is settled.
+
+Thank you,
+{Sender}</pre>
+        </article>
+
+        <!-- Firm D+0 -->
+        <article class="script-card" data-tone="firm" data-script="inv-firm-d0" aria-labelledby="inv-firm-d0-title" hidden>
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 1 · D+0 · Due date · Firm</span>
+              <h3 id="inv-firm-d0-title">Due-today reminder</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Payment due today: invoice {InvoiceNo} ({Amount})</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+This is a reminder that invoice {InvoiceNo} for {Amount} is due today, {DueDate}.
+
+Payment link: {PayLink}
+
+Please pay by the end of the day, or reply to confirm the payment date.
+
+Regards,
+{Sender}</pre>
+        </article>
+
+        <!-- Firm D+3 -->
+        <article class="script-card" data-tone="firm" data-script="inv-firm-d3" aria-labelledby="inv-firm-d3-title" hidden>
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 2 · D+3 · 3 days overdue · Firm</span>
+              <h3 id="inv-firm-d3-title">Overdue notice</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Overdue: invoice {InvoiceNo} is 3 days past due</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+Invoice {InvoiceNo} for {Amount}, due on {DueDate}, is now 3 days past due and remains unpaid.
+
+Please pay now: {PayLink}
+
+To avoid further reminders, please settle this invoice within 2 business days or reply with the payment date.
+
+Regards,
+{Sender}</pre>
+        </article>
+
+        <!-- Firm D+7 -->
+        <article class="script-card" data-tone="firm" data-script="inv-firm-d7" aria-labelledby="inv-firm-d7-title" hidden>
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 3 · D+7 · 7 days overdue · Firm</span>
+              <h3 id="inv-firm-d7-title">Second notice</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Second notice: invoice {InvoiceNo} is 7 days overdue</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+Invoice {InvoiceNo} for {Amount} was due on {DueDate} and is now 7 days overdue.
+
+Pay now: {PayLink}
+
+If the invoice is incorrect or you need to discuss terms, reply to this email within 2 business days. Otherwise we will escalate the account for review.
+
+Regards,
+{Sender}</pre>
+        </article>
+
+        <!-- Firm D+14 -->
+        <article class="script-card" data-tone="firm" data-script="inv-firm-d14" aria-labelledby="inv-firm-d14-title" hidden>
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Stage 4 · D+14 · 14+ days overdue · Firm</span>
+              <h3 id="inv-firm-d14-title">Urgent final notice</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Urgent: invoice {InvoiceNo} — 14 days overdue</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+Invoice {InvoiceNo} for {Amount} is now 14 days overdue (due date: {DueDate}) and has not been paid despite previous notices.
+
+Pay the full amount now: {PayLink}
+
+Unless payment is received or a written payment plan is agreed within 5 business days, we will pause work on your account and may refer the invoice for collection.
+
+Regards,
+{Sender}</pre>
+        </article>
+
+        <div class="callout note">
+          <span class="callout-label">Before you send a reminder ladder</span>
+          <p>Four emails over 14 days is already firm. Check that the cadence and wording fit your contract and local rules — especially the Firm final notice, which mentions pausing work and collection. These scripts are plain business emails, not legal advice. Want it automated? <a href="templates.html#tpl-invoice">Download the n8n starter workflow ↓</a></p>
+        </div>
+      </section>
+
+      <!-- ============ 3. ONBOARDING EMAILS ============ -->
+      <section class="wb-section" id="onboarding" aria-labelledby="onboarding-title">
+        <div class="section-head" style="margin-bottom:12px">
+          <div>
+            <p class="kicker">Step 3 · Client onboarding</p>
+            <h2 id="onboarding-title">Client onboarding welcome emails — 3-email set</h2>
+            <p>Sent right after the contract is signed: a welcome (day 0), a short request for what you need (day 1), and a week-1 check-in (day 7). They follow the same welcome + materials asks used in the <a href="../articles/automate-client-onboarding-make.html">Make.com onboarding scenario</a>.</p>
+          </div>
+        </div>
+
+        <article class="script-card" data-script="onboard-1" aria-labelledby="onboard-1-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Email 1 · Day 0 · Right after signing</span>
+              <h3 id="onboard-1-title">Welcome &amp; what happens next</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Welcome aboard, {Client} — what happens next</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+Thank you for signing up for {Service} — I'm glad to be working together.
+
+Here is what happens next:
+1. Within 1 business day you'll get a short list of everything I need to get started.
+2. Our kickoff call is booked for {KickoffDate}.
+3. I'll share your project folder and the first milestone date in that call.
+
+If anything is urgent before then, just reply to this email.
+
+Best,
+{Sender}</pre>
+        </article>
+
+        <article class="script-card" data-script="onboard-2" aria-labelledby="onboard-2-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Email 2 · Day 1 · Request materials</span>
+              <h3 id="onboard-2-title">What we need to get started</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">Quick checklist before our kickoff on {KickoffDate}</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+So we can start right after our kickoff on {KickoffDate}, could you send these over by then?
+
+- Brand assets: logo files, fonts and any brand guidelines
+- Access: collaborator invites for the tools we'll use (please don't send passwords by email — use an invite link)
+- Content: example materials, your website or social links, and any existing templates
+- One sentence: the single result you most want from {Service}
+
+If something on this list doesn't exist yet, that's fine — just tell me and I'll work around it.
+
+Thanks,
+{Sender}</pre>
+        </article>
+
+        <article class="script-card" data-script="onboard-3" aria-labelledby="onboard-3-title">
+          <div class="script-head">
+            <div>
+              <span class="script-stage">Email 3 · Day 7 · Week 1 check-in</span>
+              <h3 id="onboard-3-title">How is week 1 going?</h3>
+            </div>
+            <div class="script-actions">
+              <button class="btn copy-script-btn" type="button" data-copy-kind="subject">Copy subject</button>
+              <button class="btn primary copy-script-btn" type="button" data-copy-kind="body">Copy body</button>
+            </div>
+          </div>
+          <p class="script-subject"><span class="lbl">Subject</span><span class="script-text" data-field="subject">How's week 1 going, {Client}?</span></p>
+          <pre class="script-body" data-field="body">Hi {Client},
+
+We're one week into {Service} — I wanted to check in.
+
+So far: [one-line progress update — what's done, what's next].
+
+Two quick questions:
+1. Is anything harder to use, find or share than you expected?
+2. Is there one small thing that would make this feel like a win already?
+
+Next milestone: [what happens next] — [date].
+
+No need to write an essay: a one-line reply is perfect.
+
+Best,
+{Sender}</pre>
+        </article>
+
+        <div class="callout verdict">
+          <span class="callout-label">After the first three emails</span>
+          <p>Keep going for eight weeks with the 12-email onboarding sequence on the <a href="templates.html#tpl-onboarding">Make.com onboarding checklist ↓</a> — or automate the whole flow with <a href="templates.html#tpl-lead">n8n lead capture → onboarding</a>.</p>
+        </div>
+      </section>
+
+      <!-- ============ 4. CHECKLIST ============ -->
+      <section class="wb-section" id="setup-checklist" aria-labelledby="checklist-title">
+        <div class="section-head" style="margin-bottom:12px">
+          <div>
+            <p class="kicker">Step 4 · Finish in 5 minutes</p>
+            <h2 id="checklist-title">5-Minute Workflow Setup checklist</h2>
+            <p>Tick each step as you go — your ticks are saved in this browser (localStorage) and stay after a refresh or when you come back later.</p>
+          </div>
+        </div>
+
+        <div class="checklist-card">
+          <div class="checklist-progress-row">
+            <span class="checklist-progress" id="checklist-progress" aria-live="polite">0 of 6 done</span>
+            <button class="link-btn" type="button" id="checklist-reset">Reset checklist</button>
+          </div>
+          <div class="checklist-progress-track" aria-hidden="true"><div class="checklist-progress-fill" id="checklist-fill"></div></div>
+
+          <ul class="checklist-list" id="checklist-list">
+            <li class="checklist-item">
+              <label for="wb-step-cost">
+                <input type="checkbox" id="wb-step-cost" data-step="cost">
+                <span class="ci-text"><strong>1. Price your volume in the cost calculator</strong>
+                  <span>Enter your monthly runs and actions. Note the cheapest option for your volume. <a href="automation-cost-calculator.html">Open the calculator →</a></span></span>
+              </label>
+            </li>
+            <li class="checklist-item">
+              <label for="wb-step-sheet">
+                <input type="checkbox" id="wb-step-sheet" data-step="sheet">
+                <span class="ci-text"><strong>2. Create your tracker sheet</strong>
+                  <span>Google Sheets: tab <code>Invoices</code> (n8n reminders), <code>Leads</code> (lead capture) or <code>Clients</code> (Make onboarding). <a href="templates.html">Column lists →</a></span></span>
+              </label>
+            </li>
+            <li class="checklist-item">
+              <label for="wb-step-workflow">
+                <input type="checkbox" id="wb-step-workflow" data-step="workflow">
+                <span class="ci-text"><strong>3. Import or build your workflow</strong>
+                  <span>n8n: Workflows → Add workflow → Import from File. On Make.com: follow the 8-credit checklist. <a href="templates.html">Get the templates →</a></span></span>
+              </label>
+            </li>
+            <li class="checklist-item">
+              <label for="wb-step-emails">
+                <input type="checkbox" id="wb-step-emails" data-step="emails">
+                <span class="ci-text"><strong>4. Paste your emails</strong>
+                  <span>Copy the 4-stage invoice ladder (Friendly or Firm) or the 3 onboarding emails from this page into your Gmail templates, Kit broadcast, or the n8n Code node. <a href="#invoice-reminders">Invoice scripts ↑</a> · <a href="#onboarding">Onboarding scripts ↑</a></span></span>
+              </label>
+            </li>
+            <li class="checklist-item">
+              <label for="wb-step-test">
+                <input type="checkbox" id="wb-step-test" data-step="test">
+                <span class="ci-text"><strong>5. Send a test to yourself</strong>
+                  <span>Put your own email in the client field, run the workflow once, and check the sheet row and stage updated.</span></span>
+              </label>
+            </li>
+            <li class="checklist-item">
+              <label for="wb-step-activate">
+                <input type="checkbox" id="wb-step-activate" data-step="activate">
+                <span class="ci-text"><strong>6. Turn it on — and look at the log in a week</strong>
+                  <span>Activate the workflow (or schedule the next email) and check the execution log after the first real run.</span></span>
+              </label>
+            </li>
+          </ul>
+
+          <p class="checklist-done" id="checklist-done" hidden><strong>All 6 done — your workflow is set up.</strong> Now is the time to pick the tool you will run it on for the long term.</p>
+        </div>
+
+        <div class="tool-cta-card" aria-labelledby="stack-title">
+          <div>
+            <p class="kicker">Ready to run it</p>
+            <h2 id="stack-title">Pick your stack</h2>
+            <p>Flowwren earns nothing from these links today (affiliate: off). They point to each vendor’s official site — verify current pricing before you buy.</p>
+          </div>
+          <div class="tool-cta-links">
+            <a class="btn primary" href="https://www.make.com/en/register" data-aff="make" target="_blank" rel="noopener">Open Make.com ↗</a>
+            <a class="btn" href="https://n8n.io/" data-aff="n8n" target="_blank" rel="noopener">Open n8n.io ↗</a>
+            <a class="btn" href="https://kit.com/" data-aff="kit" target="_blank" rel="noopener">Open Kit.com ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <div class="prose">
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>Can I use these email scripts for free in my business?</summary>
+            <div class="faq-body"><p>Yes. Copy them, edit them and use them for your own business with no attribution required. The only limits: do not resell the pack as your own template product, and check that the wording fits your client contract and local rules before sending.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How do the invoice reminder stages match the n8n workflow?</summary>
+            <div class="faq-body"><p>The Friendly ladder follows the same four stages as the Code node in our n8n invoice reminder workflow: the due date (D+0), then 3, 7 and 14 days overdue. If you want to automate it, download the JSON starter workflow from the <a href="templates.html#tpl-invoice">templates page</a> and paste these emails in place of the built-in copy.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is the 5-Minute Workflow Setup checklist saved if I close the tab?</summary>
+            <div class="faq-body"><p>Yes. The ticked boxes are stored in your browser’s <code>localStorage</code> under the key <code>flowwren-workbench-checklist</code>, on your device only. It is never sent to Flowwren, and clearing your browser’s site data resets it.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does the client information I type into the variables leave my browser?</summary>
+            <div class="faq-body"><p>No. The variable fields only fill the previews on this page. There are no network requests, no cookies and no analytics on Flowwren; nothing you type in the variable boxes is saved or transmitted — only the checklist tick state is stored locally.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Are the Firm-tone emails legal advice?</summary>
+            <div class="faq-body"><p>No. They are plain business emails. A final notice that mentions pausing work or referring an invoice for collection should match your contract and the rules where you and your client operate — check both, or ask a professional, before you use it.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources &amp; related guides</h2>
+            <ol>
+              <li>n8n invoice reminder workflow — 4-stage ladder, sheet schema and starter JSON — <a href="../articles/automate-invoice-reminders-n8n.html">How to Automate Invoice Reminders with n8n</a></li>
+              <li>Make.com client onboarding — 8 credits per client, welcome email and 12-email sequence — <a href="../articles/automate-client-onboarding-make.html">Automate Client Onboarding with Make.com</a></li>
+              <li>Kit pricing — Creator $33/mo annual for 1,000 subscribers, sequences not on Free — <a href="https://kit.com/pricing" rel="noopener" target="_blank">kit.com/pricing</a> (checked 27 Dec 2026)</li>
+              <li>n8n pricing — Cloud Starter €20/€24, Pro €50/€60 — <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a> (checked 27 Dec 2026)</li>
+              <li>Make.com pricing — Free 1,000 credits, Core $12/mo annual — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a> (checked 27 Dec 2026)</li>
+            </ol>
+            <p class="src-note">The scripts are original Flowwren copy written for this page. Pricing figures come from the vendor pages listed, checked 27 December 2026. Nothing on this page is legal advice.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>Scripts drafted and reviewed against the workflows in our guides. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="automation-cost-calculator.html">
+            <span class="cat-chip compare">Free tool</span>
+            <strong>Automation Cost Calculator — Zapier vs Make vs n8n</strong>
+            <span>Monthly &amp; annual cost at your own volume</span>
+          </a>
+          <a class="related-card" href="templates.html">
+            <span class="cat-chip workflows">Free templates</span>
+            <strong>Free Automation Templates — n8n Workflows &amp; Make Checklist</strong>
+            <span>2 JSON workflows + 1 checklist, no sign-up</span>
+          </a>
+          <a class="related-card" href="../articles/make-vs-zapier-small-business.html">
+            <span class="cat-chip compare">Comparisons</span>
+            <strong>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</strong>
+            <span>12 min · Tasks vs credits vs executions</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="templates.html">Free templates</a></li>
+            <li><a href="email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

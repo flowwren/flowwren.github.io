@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best Free Self-Hosted Zapier Alternatives in 2026 — Flowwren</title>
+  <meta name="description" content="Six free self-hosted Zapier alternatives compared on license, limits, server cost and upkeep: n8n Community Edition, Activepieces, Windmill, Node-RED, Kestra and Huginn. Plus why Automatisch is not recommended in 2026.">
+  <link rel="canonical" href="https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)">
+  <meta property="og:description" content="n8n, Activepieces, Windmill, Node-RED, Kestra and Huginn compared on license, free limits, real server cost and maintenance.">
+  <meta property="og:url" content="https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:section" content="Alternatives">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)">
+  <meta name="twitter:description" content="Six self-hosted automation tools compared on license, limits, server cost and upkeep.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html#article",
+        "headline": "Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)",
+        "description": "Six self-hosted Zapier alternatives compared on license, free limits, connector breadth, server requirements and hidden maintenance costs: n8n Community Edition, Activepieces, Windmill, Node-RED, Kestra and Huginn — plus why Automatisch is not recommended for new projects in 2026.",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "inLanguage": "en",
+        "articleSection": "Alternatives",
+        "keywords": "free zapier alternative self hosted, zapier alternative open source, n8n self-hosted, activepieces, node-red, windmill, kestra, huginn",
+        "image": "https://flowwren.github.io/assets/og-default.png",
+        "author": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/about.html" },
+        "publisher": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "mainEntityOfPage": "https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best free self-hosted Zapier alternative in 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "n8n Community Edition is the closest match for most teams that need a visual builder and broad SaaS app coverage, and it is free to self-host for internal business use under the Sustainable Use License. If a permissive MIT license matters more, Activepieces Community Edition is the strongest alternative. Node-RED is the lightest option for webhook and event-driven jobs." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is n8n actually open source?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not in the strict OSI sense. n8n's self-hosted Community Edition uses the Sustainable Use License, a fair-code source-available license: free for internal business, personal and non-commercial use, but you cannot host n8n as a service for others to build workflows in, or white-label it. By contrast, Activepieces Community Edition is MIT-licensed (except its enterprise directory), Node-RED is Apache-2.0, Huginn is MIT, Kestra Core is Apache-2.0, and Windmill's source is AGPLv3 while its Community Edition binary includes some proprietary code." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does self-hosting an automation tool really cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The software license is $0 for all six tools in this guide. The server does cost money: a 2 vCPU / 4 GB / 40 GB VPS such as Hetzner's CX23 was listed at €5.49 per month net in the EU in November 2026, plus optional backups (+20%), IPv4 and VAT. Your time for upgrades, backups and fixing OAuth connections is the bigger hidden cost. Compare that with n8n Cloud Starter at €20/month billed annually (€24 monthly) for 2,500 executions." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an agency self-host n8n and build workflows for clients?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, within limits. n8n's License FAQ says you may build automations for clients on your own instance and charge for workflow creation, setup and maintenance, as long as clients cannot create or edit workflows themselves. Hosting n8n as a service where clients build their own workflows, or white-labelling it, needs a commercial license." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Automatisch still maintained in 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is not shipping actively. As checked in December 2026, Automatisch's last code push was on 11 February 2026 and its latest release was v0.15.0 on 8 August 2025; its hosted cloud was reported returning HTTP 503 in November 2026. If you already run it, an existing install keeps working, but it is not the tool to start a new project on in 2026." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Alternatives", "item": "https://flowwren.github.io/#alternatives" },
+          { "@type": "ListItem", "position": 3, "name": "Best Free Self-Hosted Zapier Alternatives in 2026", "item": "https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="../tools/automation-cost-calculator.html">Calculator</a>
+        <a href="../tools/templates.html">Templates</a>
+        <a href="../tools/email-scripts.html">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#alternatives">Alternatives</a><span aria-hidden="true">/</span>
+          <span>Self-hosted Zapier alternatives</span>
+        </nav>
+        <div class="article-topline">
+          <span class="cat-chip alternatives">Alternatives</span>
+          <span class="muted small">Published 27 Dec 2026</span>
+          <span class="muted small">· 14 min read</span>
+        </div>
+        <h1>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</h1>
+        <p class="article-dek">Six tools that replace Zapier on a server you control — compared on the things that actually bite: license traps, free-tier limits, connector breadth, the size of server you need, and the maintenance nobody puts in the comparison table.</p>
+        <div class="article-meta">
+          <span>By <strong>Flowwren Editorial</strong></span>
+          <span>Pricing verified <strong>27 Dec 2026</strong></span>
+          <span>AI-assisted, editorially reviewed</span>
+        </div>
+        <div class="verify-box" role="note" aria-label="Verification details">
+          <span><b>Pricing checked</b> 27 Dec 2026</span>
+          <span><b>Sources</b> official pricing pages · license docs · GitHub releases (Nov–Dec 2026)</span>
+          <span><b>Benchmarks</b> None claimed — no lab timings taken</span>
+        </div>
+        <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links in this guide may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+      </header>
+
+      <p class="tool-strip" role="note">
+        <strong>Free with this guide</strong>
+        <a href="../tools/automation-cost-calculator.html">Cost calculator: self-hosted vs cloud →</a>
+        <span class="strip-sep">·</span>
+        <a href="../tools/templates.html">Free starter workflows ↓</a>
+      </p>
+
+      <nav class="toc" aria-label="In this guide">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#verdict">The 5-second answer</a></li>
+          <li><a href="#compare">Comparison table (6 tools)</a></li>
+          <li><a href="#migration">4-step migration flow</a></li>
+          <li><a href="#n8n">1. n8n Community Edition</a></li>
+          <li><a href="#activepieces">2. Activepieces</a></li>
+          <li><a href="#windmill">3. Windmill</a></li>
+          <li><a href="#nodered">4. Node-RED</a></li>
+          <li><a href="#kestra">5. Kestra</a></li>
+          <li><a href="#huginn">6. Huginn</a></li>
+          <li><a href="#automatisch">Skip: Automatisch in 2026</a></li>
+          <li><a href="#hidden-costs">Hidden costs &amp; server math</a></li>
+          <li><a href="#setup">Docker quick-start</a></li>
+          <li><a href="#when-not">When not to self-host</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <div class="prose">
+          <div class="summary-card" id="verdict">
+            <h2>The 5-second answer</h2>
+            <ul>
+              <li><span class="pick">Best overall</span> <strong>n8n Community Edition</strong> — free for internal use under the Sustainable Use License, visual canvas, 2,000+ integrations listed, unlimited self-hosted executions.</li>
+              <li><span class="pick">True MIT option</span> <strong>Activepieces Community Edition</strong> — MIT-licensed core with no credit cap when self-hosted; Cloud Free is 1,000 credits/mo.</li>
+              <li><span class="pick">Lightest box</span> <strong>Node-RED</strong> (Apache-2.0, one Node.js process, no database) or <strong>Huginn</strong> for web-watching agents.</li>
+              <li><span class="pick avoid">Don’t start here</span> <strong>Automatisch</strong> — no code push since 11 Feb 2026; last release v0.15.0 (Aug 2025); hosted cloud returning HTTP 503 in Nov 2026.</li>
+            </ul>
+          </div>
+
+          <p class="lead">“Free self-hosted Zapier alternative” is an honest question with a slightly dishonest answer on most blogs: the software is free, but someone still has to pay for the server, keep it patched, renew OAuth tokens and fix the flow when an API changes. This guide separates the three numbers — <strong>license cost</strong>, <strong>server cost</strong> and <strong>your time</strong> — so you can choose with eyes open. Everything below was checked against official pricing pages, license documentation and repository release histories in November–December 2026. We did not deploy and benchmark all six; we say so instead of inventing timings.</p>
+
+          <h2 id="compare">The comparison table</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Free self-hosted automation tools, checked 27 Dec 2026. “Min box” is from each project’s docs where published; setup times are estimates, not measured.</caption>
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>License &amp; catch</th>
+                  <th>Free self-host limit</th>
+                  <th>Best for</th>
+                  <th>Min box (docs)</th>
+                  <th>Est. setup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>n8n</strong> CE</td>
+                  <td>Sustainable Use License (fair-code, source-available); no hosting-as-a-service or white-label</td>
+                  <td>Unlimited executions; all integrations; no user cap</td>
+                  <td>Broadest SaaS connector coverage on a visual canvas</td>
+                  <td>2 vCPU / 4 GB RAM (Compose guide, incl. Assistant sandbox)</td>
+                  <td>~15–30 min</td>
+                </tr>
+                <tr>
+                  <td><strong>Activepieces</strong> CE</td>
+                  <td>MIT core; <code>packages/ee</code> under commercial license</td>
+                  <td>Unlimited runs, no credit system</td>
+                  <td>A permissive open-source core with a clean UI</td>
+                  <td>Docker Compose (Postgres included in the official stack)</td>
+                  <td>~15–25 min</td>
+                </tr>
+                <tr>
+                  <td><strong>Windmill</strong> CE</td>
+                  <td>AGPLv3 source; CE binary includes non-public code; no managed-service resale</td>
+                  <td>Unlimited executions; 3 workspaces; 50 users max (10 with SSO)</td>
+                  <td>Code-first teams: Python, TypeScript, Go, Bash, SQL</td>
+                  <td>2 CPU / 4 GB RAM / 20 GB disk (docs)</td>
+                  <td>~20–35 min</td>
+                </tr>
+                <tr>
+                  <td><strong>Node-RED</strong></td>
+                  <td>Apache-2.0 (OpenJS Foundation)</td>
+                  <td>No license limits at all</td>
+                  <td>Webhooks, event streams, IoT and home automation</td>
+                  <td>Node.js process + <code>/data</code> volume; no DB required</td>
+                  <td>~10–20 min</td>
+                </tr>
+                <tr>
+                  <td><strong>Kestra</strong> Core</td>
+                  <td>Apache-2.0</td>
+                  <td>Unlimited flows and executions</td>
+                  <td>YAML workflows in Git, scheduled data pipelines</td>
+                  <td>JDK/container + PostgreSQL or MySQL queue</td>
+                  <td>~20–35 min</td>
+                </tr>
+                <tr>
+                  <td><strong>Huginn</strong></td>
+                  <td>MIT</td>
+                  <td>No license limits</td>
+                  <td>“Watch a page → filter → alert” monitoring agents</td>
+                  <td>Ruby on Rails app + MySQL or PostgreSQL; Docker image</td>
+                  <td>~20–40 min</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Setup-time estimates come from the length of each project’s official Docker guide; they are not timings from our own installs. “Unlimited executions” refers to the self-hosted software; your server is the practical limit.</p>
+
+          <h2 id="migration">From Zapier to self-hosted in 4 steps</h2>
+          <p>Before you install anything, map what you are actually moving. Most teams discover that three of their twelve Zaps do 90% of the work — and that one of them depends on a connector only Zapier has.</p>
+          <ol class="flow" aria-label="Migration flow from Zapier to a self-hosted automation tool">
+            <li>
+              <div class="flow-body"><strong>Inventory your Zaps</strong><span>For each Zap write down: trigger, number of actions, monthly runs, and the apps it touches. Runs × actions = tasks per month — that is the number to beat on cost.</span></div>
+              <span class="flow-tag trigger">Step 1 · Audit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Check the connectors first</strong><span>If every app in your top 3 Zaps has a native node or piece in n8n or Activepieces, you are safe to move. If a connector is missing, plan an HTTP Request workaround or keep that one Zap on Zapier.</span></div>
+              <span class="flow-tag logic">Step 2 · Decide</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Deploy behind HTTPS with auth</strong><span>Docker + a reverse proxy (Caddy or Traefik) + login protection + a version-pinned image + a backup of the data volume. Never expose the editor port raw.</span></div>
+              <span class="flow-tag action">Step 3 · Deploy</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Run in parallel, then cut over</strong><span>Rebuild one workflow, let it run alongside the Zap for a week (disable one side’s outward action so you do not double-email), compare outputs, then switch the Zap off.</span></div>
+              <span class="flow-tag action">Step 4 · Cut over</span>
+            </li>
+          </ol>
+
+          <h2 id="n8n">1. n8n Community Edition — the safest default</h2>
+          <p><strong>What it is:</strong> a node-based workflow builder with a huge integration directory (n8n’s own directory listed 2,000+ integrations in November 2026 — counts vary because triggers, action nodes and AI tool variants are listed separately), AI Agent nodes, a built-in Code node and a one-line Docker install. Self-hosted, every workflow run is one “execution” with no per-step billing; there is no execution cap in the Community Edition.</p>
+          <p><strong>License — read this twice:</strong> n8n is <em>not</em> OSI open source. Its Community Edition is source-available under the <strong>Sustainable Use License</strong>. You can use it free for internal business purposes, personal projects, and even build and run workflows for clients on your own instance as long as those clients cannot open the editor or change the workflow logic. You may not host n8n as a service for others to build workflows in, white-label it, or use enterprise-licensed features without a license key. If those restrictions matter to your business model, choose Activepieces or Kestra instead.</p>
+          <p><strong>Server requirement:</strong> n8n’s Docker Compose guide asks for at least <strong>4 GB RAM and 2 vCPUs</strong> because the bundled Assistant sandbox uses Docker-in-Docker; a simple instance without the sandbox can run leaner on SQLite, but 4 GB is a sane floor once Postgres and a reverse proxy share the machine.</p>
+          <p><strong>When it wins:</strong> you want the closest 1:1 replacement for Zapier with the widest app coverage, and you are comfortable running <code>docker</code>, backups and upgrades.</p>
+          <p><a class="btn" href="https://n8n.io/" data-aff="n8n" target="_blank" rel="noopener">Visit n8n.io ↗</a></p>
+
+          <h2 id="activepieces">2. Activepieces — the true MIT core</h2>
+          <p><strong>What it is:</strong> a newer visual automation tool whose Community Edition is <strong>MIT-licensed</strong> except for the clearly marked <code>packages/ee/</code> directory. Self-hosted, there is no credit system and no cap on runs — your server is the only ceiling. The paid Cloud plans meter credits: Free is 1,000 credits/month (up to 5 users), Plus $20/month for 10,000 credits, Team $200/month for 50,000 credits, with overage at $0.007 per credit. A non-AI flow run is 1 credit whether it has two steps or ten; AI steps are metered separately.</p>
+          <p><strong>Why pick it:</strong> if you want permissive open-source licensing without a fair-code clause, or you may want to embed or resell the automation layer later, Activepieces is the cleanest legal base. It is actively developed (repository pushed and released within the week of 30 Nov 2026; ~25.8k GitHub stars) and its official compose setup is straightforward.</p>
+          <p><strong>Catch:</strong> its connector library is smaller than n8n’s, and enterprise features (SSO, audit logs, Git sync, dedicated support) sit behind paid tiers.</p>
+          <p><a class="btn" href="https://www.activepieces.com/" data-aff="activepieces" target="_blank" rel="noopener">Visit Activepieces.com ↗</a></p>
+
+          <h2 id="windmill">3. Windmill — for teams that would rather write code</h2>
+          <p><strong>What it is:</strong> an open-source developer platform that turns scripts in Python, TypeScript, Go, Bash and SQL into workflows, cron jobs, APIs and small internal apps. If your “Zapier” is really “run this function on a schedule and post to Slack”, Windmill is more natural than a node canvas.</p>
+          <p><strong>Free Community Edition limits:</strong> unlimited executions, 3 workspaces, 50 users max (up to 10 via SSO), 100 guest app users per 30 days. Official minimum: <strong>2 CPU / 4 GB RAM / 20 GB disk</strong>; the docker-compose stack includes Postgres, a server, three workers and Caddy.</p>
+          <p><strong>License catch:</strong> the source is AGPLv3, but the published Community Edition container includes proprietary code and is free only within those self-host quotas — internal use is fine; reselling it or offering it as a managed service needs a commercial agreement. Windmill’s paid tier is listed from $120/month on its pricing page (its example configuration with one builder came to $170/month).</p>
+          <p><a class="btn" href="https://www.windmill.dev/" data-aff="windmill" target="_blank" rel="noopener">Visit Windmill.dev ↗</a></p>
+
+          <h2 id="nodered">4. Node-RED — the lightest thing that works</h2>
+          <p><strong>What it is:</strong> an Apache-2.0, OpenJS Foundation project that wires messages between nodes in a browser editor. It grew out of IoT and event-driven wiring, so it shines for webhooks, MQTT, HTTP calls, schedules and local devices. v5.0 shipped on 9 June 2026 and point releases followed through October 2026, so it is actively maintained.</p>
+          <p><strong>Why pick it:</strong> one Node.js process with a single <code>/data</code> volume — no PostgreSQL, no Redis, no worker containers. It starts in seconds and will happily run on a tiny VPS or Raspberry Pi.</p>
+          <p><strong>Catch:</strong> third-party SaaS connections come from community nodes whose quality varies; there is no first-class AI agent step; and the editor is not protected by default — set <code>adminAuth</code> before exposing it to the internet.</p>
+          <p><a class="btn" href="https://nodered.org/" data-aff="nodered" target="_blank" rel="noopener">Visit Node-RED.org ↗</a></p>
+
+          <h2 id="kestra">5. Kestra — YAML workflows for people who keep config in Git</h2>
+          <p><strong>What it is:</strong> an Apache-2.0 declarative orchestrator: workflows are YAML files, plugins cover 3,100+ integrations, and scheduling, events, a code editor and a no-code form editor are included in the open-source Core with unlimited flows and executions. It uses PostgreSQL or MySQL as its queue.</p>
+          <p><strong>Why pick it:</strong> version-controlled, reviewable automation. If you want every workflow in Git, testable and auditable, Kestra’s model is cleaner than dragging nodes — and the Apache-2.0 license has no fair-code restrictions.</p>
+          <p><strong>Catch:</strong> a YAML-first workflow has a steeper learning curve for non-developers, and the most “enterprise” pieces (SSO, RBAC, audit logs, secrets manager) are Cloud/Enterprise only.</p>
+          <p><a class="btn" href="https://kestra.io/" data-aff="kestra" target="_blank" rel="noopener">Visit Kestra.io ↗</a></p>
+
+          <h2 id="huginn">6. Huginn — hackable web-watching agents</h2>
+          <p><strong>What it is:</strong> an MIT-licensed Ruby on Rails app that describes itself as “a hackable version of IFTTT or Zapier on your own server”. Its model is agents that watch a source and emit events — monitor a page, filter changes, send a digest. After about four years without a tagged release, it published a run of releases starting August 2026 (latest v2026.11.19, 19 Nov 2026).</p>
+          <p><strong>Why pick it:</strong> simple, MIT-licensed monitoring and alerting when you do not need dozens of SaaS connectors — and you are comfortable with a Rails app and a MySQL/PostgreSQL database.</p>
+          <p><strong>Catch:</strong> it is not a general Zapier replacement for business-app chains; the agent model fits “watch and notify” much better than “create contact → update deal → send invoice”.</p>
+          <p><a class="btn" href="https://github.com/huginn/huginn" data-aff="huginn" target="_blank" rel="noopener">Visit Huginn on GitHub ↗</a></p>
+
+          <h2 id="automatisch">Skip list: Automatisch (not recommended to start in 2026)</h2>
+          <p>Automatisch is the tool many “open-source Zapier” listicles still recommend: AGPL-3.0 Community Edition, a clean UI and a one-command <code>docker compose up</code>. The problem is shipping cadence, not intent. As of checks in late November and December 2026:</p>
+          <ul>
+            <li>Last code push to the repository: <strong>11 February 2026</strong>.</li>
+            <li>Latest tagged release: <strong>v0.15.0, 8 August 2025</strong>.</li>
+            <li>Hosted cloud <code>cloud.automatisch.io</code>: reported returning <strong>HTTP 503</strong> in November 2026.</li>
+            <li>Integration directory around 83 apps; repo has ~14k stars and ~290 open issues.</li>
+            <li>Default login ships as <code>user@automatisch.io</code> / <code>sample</code> — if you run it, change that before the instance is reachable from the internet.</li>
+          </ul>
+          <p>If you already have an Automatisch instance doing useful work, keep it. Just do not build a new 2026 workflow on a project without recent commits.</p>
+
+          <h2 id="hidden-costs">Hidden costs: what “free” actually bills you</h2>
+          <p>The licenses cost $0. The bill arrives in three other places.</p>
+
+          <h3>1. The server</h3>
+          <p>A 2 vCPU / 4 GB / 40 GB server is the practical minimum for n8n (Compose guide) and Windmill (docs). Using Hetzner Cloud’s EU list as a reference point: the <strong>CX23 (2 vCPU, 4 GB RAM, 40 GB NVMe) was €5.49/month net</strong> in November 2026 — up from €3.99 in April 2026, and the older CX22 at €4.49 is no longer orderable. Add ~20% if you enable backups, plus IPv4 and VAT depending on region. US regions cost noticeably more. Call it <strong>€5–€7 per month</strong> for a small EU box.</p>
+
+          <h3>2. Your time (the real subscription)</h3>
+          <p>Every self-hosted tool needs: OS security updates, container image upgrades (n8n and Activepieces ship weekly), database backups, HTTPS via a reverse proxy, OAuth re-consent when an app changes scopes, and monitoring so a failed run does not go unnoticed. If you value your ops time at even $30/hour, one hour a month already costs more than Make Core ($12/month).</p>
+
+          <h3>3. The cloud comparison point</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Hosted equivalents (official list prices, checked 27 Dec 2026). n8n Cloud prices are EUR; Make and Zapier USD.</caption>
+              <thead>
+                <tr><th>Option</th><th class="num">Cheapest paid tier (annual)</th><th class="num">Monthly billing</th><th>Included volume</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>n8n Cloud Starter</td><td class="num">€20/mo</td><td class="num">€24/mo</td><td>2,500 executions</td></tr>
+                <tr><td>n8n Cloud Pro</td><td class="num">€50/mo</td><td class="num">€60/mo</td><td>10,000 executions</td></tr>
+                <tr><td>Make Core (10,000 credits)</td><td class="num">$12/mo</td><td class="num">$16/mo</td><td>10,000 credits (1 per module action)</td></tr>
+                <tr><td>Zapier Professional (750 tasks)</td><td class="num">$19.99/mo</td><td class="num">$29.99/mo</td><td>750 tasks (1 per successful action)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Sources: n8n.io/pricing, make.com/en/pricing, zapier.com/pricing (all checked 27 Dec 2026). Self-hosted software is €0; the server is yours.</p>
+
+          <div class="stat-grid">
+            <div class="stat accent">
+              <div class="stat-label">Self-hosted n8n</div>
+              <div class="stat-value">€5–7/mo</div>
+              <p class="stat-detail">One small VPS + your upkeep time. Unlimited executions.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">n8n Cloud Starter</div>
+              <div class="stat-value">€20/mo</div>
+              <p class="stat-detail">Annual billing (€24 monthly) for 2,500 executions — zero servers.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Break-even</div>
+              <div class="stat-value">~1 server</div>
+              <p class="stat-detail">Self-hosting wins on cost when you need unlimited runs or data control — not when you send 200 runs a month.</p>
+            </div>
+          </div>
+
+          <div class="callout verdict">
+            <span class="callout-label">The honest recommendation</span>
+            <p>If you are leaving Zapier to save money and you run fewer than ~1,000 executions a month, <strong>Make Core at $12/mo</strong> or <strong>n8n Cloud Starter at €20/mo</strong> is usually cheaper than your own time. Self-host <strong>n8n CE</strong> when you need unlimited runs, want data to stay on your server, or already run a VPS. Pick <strong>Activepieces</strong> when MIT licensing matters. Pick <strong>Node-RED</strong> when the job is tiny and event-driven.</p>
+          </div>
+
+          <h2 id="setup">Docker quick-start (n8n and Node-RED)</h2>
+          <p>These are the shortest official-style paths to a working local instance. For anything on the public internet, put the instance behind HTTPS (Caddy or Traefik) and enable authentication before you expose it.</p>
+
+          <div class="code-block">
+            <div class="code-head"><span>n8n — single-container quick start</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>docker volume create n8n_data
+
+docker run -it --rm \
+  --name n8n \
+  -p 5678:5678 \
+  -v n8n_data:/home/node/.n8n \
+  docker.n8n.io/n8nio/n8n</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head"><span>Node-RED — single-container quick start</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>docker run -it --rm \
+  -p 1880:1880 \
+  -v node_red_data:/data \
+  --name mynodered \
+  nodered/node-red</code></pre>
+          </div>
+
+          <p>For Activepieces, Windmill, Kestra and Huginn, use the Docker Compose file from each project’s repository (Activepieces and Huginn publish official images; Windmill’s compose stack includes Postgres, workers and Caddy; Kestra needs a PostgreSQL or MySQL queue). One caution for all of them: pin a version tag, back up the data volume, and do not expose the editor port without auth.</p>
+
+          <h2 id="when-not">When you should NOT self-host</h2>
+          <ul>
+            <li><strong>Nobody owns the server.</strong> If no one on the team will check upgrades and failed runs, a free cloud tier beats a broken self-hosted box.</li>
+            <li><strong>You need vendor support, SSO or audit logs.</strong> Those are paid or enterprise features in every tool here; don’t self-host to avoid them.</li>
+            <li><strong>You only run a handful of workflows.</strong> Under ~10 active workflows and ~500 runs a month, Make Free (1,000 credits, 2 active scenarios) is enough and costs nothing to maintain.</li>
+            <li><strong>You are an agency reselling automation to clients.</strong> Read the license first: n8n’s Sustainable Use License permits building for clients but not letting them edit workflows or white-labelling; Activepieces MIT and Kestra Apache-2.0 are friendlier bases.</li>
+            <li><strong>You need 24/7 uptime on client-facing forms.</strong> A single VPS is a single point of failure; budget for monitoring and backups, or use a managed plan.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>What is the best free self-hosted Zapier alternative in 2026?</summary>
+            <div class="faq-body"><p>n8n Community Edition is the closest match for most teams that need a visual builder and broad SaaS app coverage, and it is free to self-host for internal business use under the Sustainable Use License. If a permissive MIT license matters more, Activepieces Community Edition is the strongest alternative. Node-RED is the lightest option for webhook and event-driven jobs.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is n8n actually open source?</summary>
+            <div class="faq-body"><p>Not in the strict OSI sense. n8n’s self-hosted Community Edition uses the Sustainable Use License, a fair-code source-available license: free for internal business, personal and non-commercial use, but you cannot host n8n as a service for others to build workflows in, or white-label it. By contrast, Activepieces Community Edition is MIT-licensed (except its enterprise directory), Node-RED is Apache-2.0, Huginn is MIT, Kestra Core is Apache-2.0, and Windmill’s source is AGPLv3 while its Community Edition binary includes some proprietary code.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How much does self-hosting an automation tool really cost?</summary>
+            <div class="faq-body"><p>The software license is $0 for all six tools in this guide. The server does cost money: a 2 vCPU / 4 GB / 40 GB VPS such as Hetzner’s CX23 was listed at €5.49 per month net in the EU in November 2026, plus optional backups (+20%), IPv4 and VAT. Your time for upgrades, backups and fixing OAuth connections is the bigger hidden cost. Compare that with n8n Cloud Starter at €20/month billed annually (€24 monthly) for 2,500 executions.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Can an agency self-host n8n and build workflows for clients?</summary>
+            <div class="faq-body"><p>Yes, within limits. n8n’s License FAQ says you may build automations for clients on your own instance and charge for workflow creation, setup and maintenance, as long as clients cannot create or edit workflows themselves. Hosting n8n as a service where clients build their own workflows, or white-labelling it, needs a commercial license.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is Automatisch still maintained in 2026?</summary>
+            <div class="faq-body"><p>It is not shipping actively. As checked in December 2026, Automatisch’s last code push was on 11 February 2026 and its latest release was v0.15.0 on 8 August 2025; its hosted cloud was reported returning HTTP 503 in November 2026. If you already run it, an existing install keeps working, but it is not the tool to start a new project on in 2026.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources (all checked 27 December 2026)</h2>
+            <ol>
+              <li>n8n pricing (Cloud Starter €20/€24, Pro €50/€60) — <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a></li>
+              <li>n8n Community License &amp; License FAQ (Sustainable Use License) — <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io/n8n-community-license</a> · <a href="https://docs.n8n.io/n8n-community-license/community-license/license-faq" rel="noopener" target="_blank">License FAQ</a></li>
+              <li>n8n Docs — Install using Docker Compose (4 GB RAM / 2 vCPU minimum) — <a href="https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose" rel="noopener" target="_blank">docs.n8n.io/deploy</a></li>
+              <li>Activepieces pricing (Free 1,000 credits, Plus $20/10,000, Team $200/50,000, $0.007 overage) — <a href="https://www.activepieces.com/pricing" rel="noopener" target="_blank">activepieces.com/pricing</a></li>
+              <li>Activepieces — open-source license explainer (MIT core, <code>packages/ee</code> commercial) — <a href="https://www.activepieces.com/blog/activepieces-open-source-license-what-is-free-2026" rel="noopener" target="_blank">activepieces.com/blog</a></li>
+              <li>Windmill pricing &amp; Community Edition limits — <a href="https://www.windmill.dev/pricing" rel="noopener" target="_blank">windmill.dev/pricing</a> · self-host docs — <a href="https://www.windmill.dev/platform/self-host" rel="noopener" target="_blank">windmill.dev/platform/self-host</a></li>
+              <li>Node-RED homepage &amp; docs (Apache-2.0, v5.0, adminAuth guidance) — <a href="https://nodered.org/" rel="noopener" target="_blank">nodered.org</a></li>
+              <li>Kestra pricing (Core Apache-2.0, 3,100+ plugins) — <a href="https://kestra.io/pricing" rel="noopener" target="_blank">kestra.io/pricing</a></li>
+              <li>Huginn repository (MIT; v2026.11.19, 19 Nov 2026) — <a href="https://github.com/huginn/huginn" rel="noopener" target="_blank">github.com/huginn/huginn</a></li>
+              <li>Automatisch repository &amp; maintenance trackers (last push 11 Feb 2026; v0.15.0 Aug 2025; cloud 503 in Nov 2026) — <a href="https://github.com/automatisch/automatisch" rel="noopener" target="_blank">github.com/automatisch/automatisch</a></li>
+              <li>Hetzner Cloud price list (CX23 €5.49/mo net, Nov 2026) — <a href="https://cloudtally.eu/hetzner-cloud-prices" rel="noopener" target="_blank">cloudtally.eu/hetzner-cloud-prices</a> (third-party tracker of Hetzner list prices)</li>
+              <li>Make.com pricing (Core $12/mo annual) — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a>; Zapier pricing — <a href="https://zapier.com/pricing" rel="noopener" target="_blank">zapier.com/pricing</a></li>
+            </ol>
+            <p class="src-note">Method: desk research against each project’s official pages, license files and release history. Release dates for n8n, Activepieces, Windmill, Node-RED, Huginn and Automatisch reflect the latest releases reported in November–December 2026. No hands-on benchmarks or install timings are claimed.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>AI-assisted draft reviewed against official pricing pages, license docs and repository histories. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="automate-invoice-reminders-n8n.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</strong>
+            <span>11 min · A real n8n build with starter JSON</span>
+          </a>
+          <a class="related-card" href="make-vs-zapier-small-business.html">
+            <span class="cat-chip compare">Comparisons</span>
+            <strong>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</strong>
+            <span>12 min · Tasks vs credits vs executions</span>
+          </a>
+          <a class="related-card" href="automate-client-onboarding-make.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</strong>
+            <span>12 min · 8 credits per client on the free plan</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tool-cta-card" aria-labelledby="tool-cta-title">
+        <div>
+          <p class="kicker">Free Flowwren tools</p>
+          <h2 id="tool-cta-title">Is self-hosting actually cheaper for you?</h2>
+          <p>Run your own runs and step count through the cost calculator, then grab a starter workflow to test on the server you already have.</p>
+        </div>
+        <div class="tool-cta-links">
+          <a class="btn primary" href="../tools/automation-cost-calculator.html">Cost calculator →</a>
+          <a class="btn" href="../tools/templates.html">Free templates ↓</a>
+          <a class="btn" href="../tools/email-scripts.html">Email workbench →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="../tools/automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="../tools/templates.html">Free templates</a></li>
+            <li><a href="../tools/email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

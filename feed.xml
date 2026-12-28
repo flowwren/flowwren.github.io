@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Flowwren — Honest automation workflow &amp; pricing guides</title>
+    <link>https://flowwren.github.io/</link>
+    <atom:link href="https://flowwren.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Workflows, comparisons and alternatives for small teams — every price checked against the vendor's own pricing page, with the date we checked it.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 18:00:00 +0900</lastBuildDate>
+    <generator>Flowwren static site</generator>
+    <image>
+      <url>https://flowwren.github.io/assets/og-default.png</url>
+      <title>Flowwren — Honest automation workflow &amp; pricing guides</title>
+      <link>https://flowwren.github.io/</link>
+    </image>
+
+    <item>
+      <title>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</title>
+      <link>https://flowwren.github.io/articles/automate-client-onboarding-make.html</link>
+      <guid isPermaLink="true">https://flowwren.github.io/articles/automate-client-onboarding-make.html</guid>
+      <pubDate>Sun, 27 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Workflows</category>
+      <dc:creator>Flowwren Editorial</dc:creator>
+      <description>An 8-credit client onboarding scenario in Make.com using Google Forms, Google Sheets, Google Drive, Gmail, Slack, Google Calendar and Kit — with free-plan credit math, the Kit Free sequence catch, and a 12-email sequence outline.</description>
+    </item>
+
+    <item>
+      <title>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</title>
+      <link>https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html</link>
+      <guid isPermaLink="true">https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html</guid>
+      <pubDate>Sun, 27 Dec 2026 10:05:00 +0900</pubDate>
+      <category>Alternatives</category>
+      <dc:creator>Flowwren Editorial</dc:creator>
+      <description>Six self-hosted Zapier alternatives compared on license, free limits, connector breadth, server requirements and hidden maintenance costs: n8n Community Edition, Activepieces, Windmill, Node-RED, Kestra and Huginn — plus why Automatisch is not recommended for new projects in 2026.</description>
+    </item>
+
+    <item>
+      <title>Cheaper GoHighLevel Alternatives for Small Agencies (2026 Pricing)</title>
+      <link>https://flowwren.github.io/articles/gohighlevel-alternative-agencies.html</link>
+      <guid isPermaLink="true">https://flowwren.github.io/articles/gohighlevel-alternative-agencies.html</guid>
+      <pubDate>Sun, 27 Dec 2026 10:10:00 +0900</pubDate>
+      <category>Alternatives</category>
+      <dc:creator>Flowwren Editorial</dc:creator>
+      <description>GoHighLevel starts at $97/month. Five cheaper alternatives for small agencies compared with verified December 2026 pricing and usage fees: Systeme.io, HubSpot Starter, ActiveCampaign, Zoho CRM and DashClicks — and what you give up.</description>
+    </item>
+
+    <item>
+      <title>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</title>
+      <link>https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html</link>
+      <guid isPermaLink="true">https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html</guid>
+      <pubDate>Sun, 27 Dec 2026 10:15:00 +0900</pubDate>
+      <category>Workflows</category>
+      <dc:creator>Flowwren Editorial</dc:creator>
+      <description>Build a 4-stage invoice reminder ladder (due day, +3, +7, +14) in n8n with Google Sheets, a Code node, Gmail and an optional Slack escalation — with a downloadable starter workflow JSON and honest monthly cost math.</description>
+    </item>
+
+    <item>
+      <title>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</title>
+      <link>https://flowwren.github.io/articles/make-vs-zapier-small-business.html</link>
+      <guid isPermaLink="true">https://flowwren.github.io/articles/make-vs-zapier-small-business.html</guid>
+      <pubDate>Sun, 27 Dec 2026 10:20:00 +0900</pubDate>
+      <category>Comparisons</category>
+      <dc:creator>Flowwren Editorial</dc:creator>
+      <description>Zapier tasks vs Make credits vs n8n executions, converted on the same 4-action workflow at 1,000 and 10,000 runs a month. Make is 75–86% cheaper at these volumes; here is the full math, fee traps and when Zapier is still the right pick.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,5 @@
+# Flowwren — robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://flowwren.github.io/sitemap.xml

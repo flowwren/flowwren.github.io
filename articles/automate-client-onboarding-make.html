@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automate Client Onboarding with Make.com: Step-by-Step Blueprint — Flowwren</title>
+  <meta name="description" content="Build an 8-credit client onboarding scenario in Make.com: Google Forms intake, Sheets tracker, Drive folder, welcome email, Slack alert and a 12-email sequence. Free-plan math, the Kit Free catch and FAQ.">
+  <link rel="canonical" href="https://flowwren.github.io/articles/automate-client-onboarding-make.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)">
+  <meta property="og:description" content="An 8-credit onboarding scenario for Make.com's free plan — plus credit math, the Kit Free sequence catch, and what to do instead.">
+  <meta property="og:url" content="https://flowwren.github.io/articles/automate-client-onboarding-make.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:section" content="Workflows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)">
+  <meta name="twitter:description" content="An 8-credit onboarding scenario for Make.com's free plan — plus credit math and the Kit Free sequence catch.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://flowwren.github.io/articles/automate-client-onboarding-make.html#article",
+        "headline": "How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)",
+        "description": "An 8-credit client onboarding scenario in Make.com using Google Forms, Google Sheets, Google Drive, Gmail, Slack, Google Calendar and Kit — with free-plan credit math, the Kit Free sequence catch, and a 12-email sequence outline.",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "inLanguage": "en",
+        "articleSection": "Workflows",
+        "keywords": "automate client onboarding with make.com, make.com client onboarding, make.com free plan, client onboarding automation",
+        "image": "https://flowwren.github.io/assets/og-default.png",
+        "author": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/about.html" },
+        "publisher": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "mainEntityOfPage": "https://flowwren.github.io/articles/automate-client-onboarding-make.html",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/articles/automate-client-onboarding-make.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Make.com's free plan enough for client onboarding?",
+            "acceptedAnswer": { "@type": "Answer", "text": "For many small teams, yes. Make's Free plan includes 1,000 credits per month and up to 2 active scenarios with a 15-minute minimum scheduled interval. A lean onboarding scenario costs about 8 credits per new client, so 10 clients a month use roughly 80 credits. Upgrade to Core ($12/month billed annually at the 10,000-credit tier) when you need more than two active scenarios, minute-level scheduling or the Make API." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many credits does a client onboarding scenario use in Make.com?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In this blueprint, eight billable modules run per onboarding: the Google Forms trigger, Google Sheets add row, Google Drive create folder, Google Drive share, Gmail send, Slack message, Kit add subscriber and Google Calendar event. Each module action costs 1 credit, so one onboarding run costs about 8 credits. Routers and filters cost 0 credits." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Kit's free plan include the welcome email sequence?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Kit's Free plan covers up to 10,000 subscribers, unlimited forms, landing pages and broadcasts, but visual automations and automated email sequences are not included. That requires Creator, which starts at $33/month billed annually ($390/year) for 1,000 subscribers, or $39/month on monthly billing, as listed on kit.com/pricing in December 2026." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Make.com connect to Google Forms?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Make has a Google Forms \"Watch Responses\" trigger. It polls for new form submissions; on Make's Free plan scheduled scenarios run at a 15-minute minimum interval, so a new response can take up to about 15 minutes to start the scenario." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the cheapest way to send a 12-email onboarding sequence?",
+            "acceptedAnswer": { "@type": "Answer", "text": "If you already pay for Kit Creator ($33/month billed annually for 1,000 subscribers), use Kit's visual automations. If you want zero monthly SaaS, self-host n8n (free Community Edition under the Sustainable Use License) and use a Schedule trigger to send each email from Gmail; you pay only for the server (roughly €4.50–€6/month for a small VPS) and your own upkeep time. A manually scheduled Gmail broadcast series is the middle option." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://flowwren.github.io/#workflows" },
+          { "@type": "ListItem", "position": 3, "name": "Automate Client Onboarding with Make.com", "item": "https://flowwren.github.io/articles/automate-client-onboarding-make.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="../tools/automation-cost-calculator.html">Calculator</a>
+        <a href="../tools/templates.html">Templates</a>
+        <a href="../tools/email-scripts.html">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#workflows">Workflows</a><span aria-hidden="true">/</span>
+          <span>Make.com client onboarding</span>
+        </nav>
+        <div class="article-topline">
+          <span class="cat-chip workflows">Workflows</span>
+          <span class="muted small">Published 27 Dec 2026</span>
+          <span class="muted small">· 12 min read</span>
+        </div>
+        <h1>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</h1>
+        <p class="article-dek">One intake form submission → a tracker row, a shared client folder, a welcome email, a Slack alert and a kickoff calendar event. Here is the full scenario, what it costs on Make’s free plan, and the sequence catch almost every guide skips.</p>
+        <div class="article-meta">
+          <span>By <strong>Flowwren Editorial</strong></span>
+          <span>Pricing verified <strong>27 Dec 2026</strong></span>
+          <span>AI-assisted, editorially reviewed</span>
+        </div>
+        <div class="verify-box" role="note" aria-label="Verification details">
+          <span><b>Pricing checked</b> 27 Dec 2026</span>
+          <span><b>Vendor pages</b> make.com/pricing · kit.com/pricing · help.kit.com</span>
+          <span><b>Hands-on test</b> Not claimed — desk research against official docs</span>
+        </div>
+        <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links in this guide may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+      </header>
+
+      <p class="tool-strip" role="note">
+        <strong>Free with this guide</strong>
+        <a href="../tools/templates.html#tpl-onboarding">Onboarding checklist (.md) ↓</a>
+        <span class="strip-sep">·</span>
+        <a href="../tools/email-scripts.html#onboarding">Paste-ready onboarding emails →</a>
+        <span class="strip-sep">·</span>
+        <a href="../tools/automation-cost-calculator.html">Cost calculator →</a>
+      </p>
+
+      <nav class="toc" aria-label="In this guide">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#verdict">The 5-second answer</a></li>
+          <li><a href="#pricing">What it costs (verified pricing)</a></li>
+          <li><a href="#workflow">The onboarding workflow diagram</a></li>
+          <li><a href="#steps">Step-by-step build</a></li>
+          <li><a href="#sequence">The 12-email sequence &amp; the Kit catch</a></li>
+          <li><a href="#credit-math">Credit math for 10, 50, 125 clients</a></li>
+          <li><a href="#downsides">Downsides — when not to use Make</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <div class="prose">
+          <div class="summary-card" id="verdict">
+            <h2>The 5-second answer</h2>
+            <ul>
+              <li><span class="pick">Best free build</span> <strong>Make Free</strong> ($0) with Google Forms, Sheets, Drive, Gmail and Slack: 8 credits per new client, 2 active scenarios, 15-minute polling.</li>
+              <li><span class="pick">Upgrade point</span> <strong>Make Core</strong> — $12/mo billed annually ($16 monthly) for 10,000 credits and unlimited active scenarios.</li>
+              <li><span class="pick avoid">Catch</span> <strong>Kit’s Free plan cannot send the welcome sequence.</strong> Sequences start on Creator: $33/mo billed annually for 1,000 subscribers ($39 monthly).</li>
+            </ul>
+          </div>
+
+          <p class="lead">Client onboarding is the ideal first Make.com scenario: it runs rarely (once per client), touches five or six free Google tools, and removes the most error-prone admin hour of the week. The build below uses only Make modules and Google services you likely already have. It has been designed module-by-module from Make’s documented app modules and pricing rules checked on 27 December 2026 — we did not claim to run it in a paid account, and we flag every assumption.</p>
+
+          <h2 id="pricing">What it costs: Make.com and Kit pricing, verified 27 Dec 2026</h2>
+          <p>Make sells one currency — <strong>credits</strong>. Most module actions cost 1 credit; a trigger costs 1 credit per run or check even when it finds nothing new. Routers, filters and the error-handler directives (Ignore, Break, Resume, Rollback, Commit) are free. There is one important exception: the Make Code app uses 2 credits per second of execution time.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Make.com plans, USD list prices. Annual = per-month price billed yearly (10,000-credit tier for paid plans). Checked on make.com/en/pricing, 27 Dec 2026.</caption>
+              <thead>
+                <tr><th>Plan</th><th class="num">Annual</th><th class="num">Monthly</th><th>Credits / limits that matter</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Free</strong></td>
+                  <td class="num">$0</td>
+                  <td class="num">$0</td>
+                  <td>1,000 credits/mo · <strong>2 active scenarios</strong> · 15-min minimum interval · 5-min max run · 5 MB file · 512 MB transfer · 3,500+ apps</td>
+                </tr>
+                <tr>
+                  <td><strong>Core</strong></td>
+                  <td class="num">$12</td>
+                  <td class="num">$16</td>
+                  <td>10,000 credits/mo · unlimited active scenarios · scheduling down to the minute · 40-min max run · Make API · 100 MB file</td>
+                </tr>
+                <tr>
+                  <td><strong>Pro</strong></td>
+                  <td class="num">$21</td>
+                  <td class="num">$28</td>
+                  <td>10,000 credits/mo · Core plus priority execution, custom variables, full-text execution log search</td>
+                </tr>
+                <tr>
+                  <td><strong>Teams</strong></td>
+                  <td class="num">$38</td>
+                  <td class="num">$51</td>
+                  <td>10,000 credits/mo · Pro plus teams and team roles</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Prices in USD, excluding tax. Make serves different lists by country (e.g., its pricing page shows localised prices at checkout). Extra credits cost 25% more than your plan rate and expire at the end of the billing cycle (on Core annual billing, at each monthly reset). Source: <a href="https://www.make.com/en/pricing" data-aff="make">make.com/en/pricing</a> (checked 27 Dec 2026). <a href="https://www.make.com/en/register" data-aff="make" target="_blank" rel="noopener">Open Make.com ↗</a></p>
+
+          <div class="stat-grid">
+            <div class="stat accent">
+              <div class="stat-label">8 credits per client</div>
+              <div class="stat-value">8</div>
+              <p class="stat-detail">8 billable modules; router and filters are free in Make.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Free plan ceiling</div>
+              <div class="stat-value">125</div>
+              <p class="stat-detail">clients/mo before 1,000 credits run out — but only 2 active scenarios.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Core at 10,000 credits</div>
+              <div class="stat-value">1,250</div>
+              <p class="stat-detail">onboarding runs/mo — far above what most small teams need.</p>
+            </div>
+          </div>
+
+          <div class="callout note">
+            <span class="callout-label">The email-sequence catch</span>
+            <p>The 12-email onboarding sequence is where the real cost hides. <strong>Kit’s Free plan includes up to 10,000 subscribers, unlimited forms and broadcasts — but no automations and no email sequences.</strong> Kit’s help center (updated 23 Sep 2026) lists visual automations and sequences under paid plans. Creator starts at <strong>$33/mo billed annually ($390/yr) for 1,000 subscribers</strong>, or $39/mo monthly; Pro is $66/mo annual ($79 monthly). If you do not want that bill, skip ahead to <a href="#sequence">the sequence section</a> for two zero-subscription alternatives.</p>
+          </div>
+
+          <h2 id="workflow">The onboarding workflow: 9 steps on the canvas, 8 billable credits</h2>
+          <p>Here is the canvas as you will build it. Each card shows the Make module and its credit cost. The Router splits Full-Service clients from Lite clients, but a Router itself costs no credits — so the whole run bills 8 credits.</p>
+
+          <ol class="flow" aria-label="Make.com client onboarding workflow diagram">
+            <li>
+              <div class="flow-body"><strong>Google Forms — Watch Responses</strong><span>New client intake submission: name, email, company, plan, goals, start date.</span></div>
+              <span class="flow-tag trigger">Trigger · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Google Sheets — Add a Row</strong><span>Append the lead to your “Clients” tracker: status = <code>Onboarding</code>, timestamp, plan.</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Router — Full Service / Lite</strong><span>Route 1 (filter: plan = Full Service) does everything below; Route 2 (Lite) skips the folder share and calendar step.</span></div>
+              <span class="flow-tag logic">Logic · 0 credits</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Google Drive — Create a Folder</strong><span>Create “Client — Company” inside your <code>/Clients</code> parent folder.</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Google Drive — Share a File/Folder</strong><span>Share the new folder with the client’s email (role: viewer or editor, your call).</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Gmail — Send an Email</strong><span>Welcome email: what happens next, folder link, kickoff booking link, billing note.</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Slack — Create a Message</strong><span>Post to <code>#new-clients</code>: client name, plan, company, assigned owner.</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Kit — Add Subscriber</strong><span>Create the subscriber with email + tag <code>client</code> so the welcome sequence can start.</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Google Calendar — Create an Event</strong><span>Block a 30-minute kickoff placeholder T+2 days and send the invite.</span></div>
+              <span class="flow-tag action">Action · 1 credit</span>
+            </li>
+          </ol>
+
+          <h2 id="steps">Step-by-step build (about 45–60 minutes)</h2>
+          <p>You need: a Make account (Free is enough to start), a Google account for Forms/Sheets/Drive/Gmail/Calendar, and optionally Slack and Kit. Estimates for build time are ours, not a benchmark.</p>
+
+          <ol class="steps">
+            <li>
+              <h3>Create the intake form and tracker sheet</h3>
+              <p>In Google Forms, add fields: <code>first_name</code>, <code>last_name</code>, <code>email</code>, <code>company</code>, <code>plan</code> (Full Service / Lite), <code>goals</code>, <code>start_date</code>. In Google Sheets, create a tab called <code>Clients</code> with columns: <code>submitted_at</code>, <code>first_name</code>, <code>last_name</code>, <code>email</code>, <code>company</code>, <code>plan</code>, <code>goals</code>, <code>start_date</code>, <code>status</code>, <code>folder_url</code>. Keeping one row per client makes later automations (invoice reminders, win-backs) much easier.</p>
+            </li>
+            <li>
+              <h3>Create the scenario and add the Google Forms trigger</h3>
+              <p>In Make: <em>Scenarios → Create a new scenario</em>. Add <strong>Google Forms → Watch Responses</strong>, connect your Google account, pick the form, and set the response sheet. This is a polling trigger: on the Free plan scheduled scenarios run no more often than every 15 minutes, so expect up to a 15-minute delay between submission and the rest of the flow.</p>
+            </li>
+            <li>
+              <h3>Add the Google Sheets row</h3>
+              <p>Add <strong>Google Sheets → Add a Row</strong>, select the spreadsheet and the <code>Clients</code> sheet, then map the form fields. Set <code>status</code> to <code>Onboarding</code> (static text) for now. Run “Run once” and submit a test form to confirm the row appears.</p>
+            </li>
+            <li>
+              <h3>Add the Router and filters</h3>
+              <p>Add a <strong>Router</strong> with two routes. On Route 1 add a filter: <code>plan = Full Service</code>. Route 2 handles <code>Lite</code> with fewer modules. Routers and filters consume 0 credits, so this branching does not change your per-run bill.</p>
+            </li>
+            <li>
+              <h3>Create and share the client folder</h3>
+              <p>Add <strong>Google Drive → Create a Folder</strong> on Route 1, point it at your <code>/Clients</code> folder, and build the name with mapped variables: <code>{{company}} — {{first_name}} {{last_name}}</code>. Follow it with <strong>Google Drive → Share a File/Folder</strong>, sharing the new folder ID with <code>{{email}}</code> as viewer (or editor for working documents). Map the folder link back into the Sheet if you want it on the row too.</p>
+            </li>
+            <li>
+              <h3>Send the welcome email</h3>
+              <p>Add <strong>Gmail → Send an Email</strong>. Keep it short: welcome, link to the shared folder, a kickoff booking link (Calendar appointment page or a simple form), and the date of the first invoice. Write the subject line with the variables — e.g., <code>Welcome aboard, {{first_name}} — your next 3 steps</code>.</p>
+            </li>
+            <li>
+              <h3>Notify the team in Slack</h3>
+              <p>Add <strong>Slack → Create a Message</strong> to <code>#new-clients</code>: client name, company, plan, start date and goals. This is the step that actually saves you from “did anyone see the new form?” pings.</p>
+            </li>
+            <li>
+              <h3>Add the subscriber to Kit (optional)</h3>
+              <p>Add <strong>Kit → Add Subscriber</strong> with the client’s email and a custom field or tag <code>client</code>. This only helps if you run the sequence in Kit — remember Kit Free has no sequences. If you have not upgraded to Creator, keep this module switched off, or point it at a free broadcast list you send by hand.</p>
+            </li>
+            <li>
+              <h3>Block the kickoff slot in Google Calendar</h3>
+              <p>Add <strong>Google Calendar → Create an Event</strong> for T+2 days at your usual kickoff hour, invite <code>{{email}}</code>, and include the folder link in the description. Full-Service clients get this automatically; Lite clients get the welcome email only.</p>
+            </li>
+            <li>
+              <h3>Add error handling, then switch it on</h3>
+              <p>Right-click the Gmail and Drive modules and add an error handler (Ignore or Break/Resume) so a single permission hiccup does not silently kill the run. Turn the scenario ON, submit a real test response, and check the execution log for each module’s output.</p>
+            </li>
+          </ol>
+
+          <div class="callout catch">
+            <span class="callout-label">Watch this on Make’s Free plan</span>
+            <ul>
+              <li><strong>2 active scenarios only.</strong> Your onboarding scenario plus one reminder scenario fills the quota; a third active scenario needs Core.</li>
+              <li><strong>15-minute minimum interval.</strong> Form responses do not start instantly on Free.</li>
+              <li><strong>Runs over the 1,000-credit cap stop</strong> until you add credits or upgrade. Extra credits cost 25% more than your plan rate and expire at the end of the billing cycle.</li>
+              <li><strong>Filters that drop an item still cost the trigger check.</strong> An empty check still consumes 1 credit for the trigger — slow polling schedules keep burning credits even in quiet weeks.</li>
+            </ul>
+          </div>
+
+          <h2 id="sequence">The 12-email onboarding sequence (and the Kit Free catch)</h2>
+          <p>The Make scenario delivers the “day 0” experience. A good onboarding also needs follow-through for the first 8 weeks. Below is a lean 12-email sequence you can paste into Kit Creator ($33/mo annual for 1,000 subscribers), or send as manual broadcasts if you stay on Kit Free. The day numbers assume the first email goes out the same day as the welcome email.</p>
+
+          <details class="template">
+            <summary>Open the 12-email onboarding sequence outline (day, subject, goal)</summary>
+            <div class="template-body">
+              <div class="table-wrap">
+                <table>
+                  <caption>Day 0 is the automatic welcome email from your Make scenario; emails 2–12 follow it.</caption>
+                  <thead>
+                    <tr><th>#</th><th>Day</th><th>Subject line</th><th>Goal</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td>0</td><td>Welcome aboard, {{first_name}} — your next 3 steps</td><td>Set expectations + folder link + booking link</td></tr>
+                    <tr><td>2</td><td>1</td><td>Your kickoff is on {{date}} — what to bring</td><td>Reduce no-shows; ask for access/logins</td></tr>
+                    <tr><td>3</td><td>2</td><td>One question before we start</td><td>Get a reply; surface the real goal behind the form</td></tr>
+                    <tr><td>4</td><td>3</td><td>Here’s exactly how we’ll work together</td><td>Process + response-time expectations</td></tr>
+                    <tr><td>5</td><td>5</td><td>Quick win: the first deliverable is live</td><td>Show early value; link to the deliverable</td></tr>
+                    <tr><td>6</td><td>7</td><td>Week 1 recap (3 bullet points)</td><td>Build confidence; confirm scope</td></tr>
+                    <tr><td>7</td><td>10</td><td>What we need from you this week</td><td>One clear ask that unblocks the next phase</td></tr>
+                    <tr><td>8</td><td>14</td><td>How’s the first two weeks feeling?</td><td>Ask for a quick check-in reply or call</td></tr>
+                    <tr><td>9</td><td>21</td><td>Your results so far (numbers)</td><td>Share 2–3 metrics; tie back to their goal</td></tr>
+                    <tr><td>10</td><td>30</td><td>Month 1 review + what’s next</td><td>Plan month 2; mention upgrade or add-ons honestly</td></tr>
+                    <tr><td>11</td><td>45</td><td>A quick favour (if we’ve earned it)</td><td>Request a testimonial or referral</td></tr>
+                    <tr><td>12</td><td>60</td><td>Two months in — stay or adjust?</td><td>Retention check; offer a scope adjustment</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted">Keep every email under 150 words. One call-to-action per email. Stop the sequence manually or via a tag if the client replies or pays.</p>
+            </div>
+          </details>
+
+          <h3>Three ways to run the sequence — honest comparison</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Monthly cost to send a 12-email sequence to ~20 new clients a month (checked 27 Dec 2026).</caption>
+              <thead>
+                <tr><th>Route</th><th>Monthly cost</th><th>What you get</th><th>Trade-off</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kit Creator</strong> (1,000 subscribers)</td>
+                  <td class="num">$33/mo annual<br>($39 monthly)</td>
+                  <td>Unlimited visual automations &amp; email sequences, up to 10,000 subscribers on Free but sequences start on Creator</td>
+                  <td>New fixed bill; easy to set up; good deliverability</td>
+                </tr>
+                <tr>
+                  <td><strong>n8n self-hosted</strong> (Community Edition)</td>
+                  <td class="num">$0 license<br>+ ~€4.50–6/mo server</td>
+                  <td>Schedule trigger + Gmail nodes send each stage; free under the Sustainable Use License for internal use</td>
+                  <td>You run the server, backups and Gmail OAuth; 1 run = 1 execution</td>
+                </tr>
+                <tr>
+                  <td><strong>Manual broadcasts</strong> (Kit Free)</td>
+                  <td class="num">$0</td>
+                  <td>Unlimited broadcasts to up to 10,000 subscribers</td>
+                  <td>You copy/paste and schedule 12 emails yourself each month</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Sources: <a href="https://kit.com/pricing" data-aff="kit">kit.com/pricing</a> and <a href="https://help.kit.com/en/articles/16627071-the-kit-free-plan" rel="noopener" target="_blank">Kit Help Center — The Kit Free plan</a> (checked 27 Dec 2026); n8n license via <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io</a>. <a href="https://kit.com/" data-aff="kit" target="_blank" rel="noopener">Open Kit.com ↗</a></p>
+
+          <h2 id="credit-math">Credit math: 10, 50 and 125 clients a month</h2>
+          <p>One onboarding run uses 8 credits in the design above (8 modules; Router and filter free). Here is the monthly bill on each Make plan. Make bills per credit, not per client, so the question is simply: does 8 × your client count fit in the plan’s credit pool — and do you need more than two active scenarios?</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Monthly onboarding credits = clients × 8 (excluding the separate sequence tool). Prices: Make US list, checked 27 Dec 2026.</caption>
+              <thead>
+                <tr><th>New clients / month</th><th class="num">Credits used</th><th>Fits on</th><th class="num">Monthly cost (annual billing)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>10</td><td class="num">80</td><td>Make Free (1,000 credits, 2 active scenarios)</td><td class="num">$0</td></tr>
+                <tr><td>50</td><td class="num">400</td><td>Make Free — as long as you keep to 2 active scenarios</td><td class="num">$0</td></tr>
+                <tr><td>125</td><td class="num">1,000</td><td>Free credit cap reached; Core gives 10,000</td><td class="num">$0 → $12</td></tr>
+                <tr><td>500</td><td class="num">4,000</td><td>Make Core (10,000 credits, unlimited scenarios)</td><td class="num">$12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">The above counts onboarding only. Any other scenario (invoice reminders, lead nurture, weekly reports) draws from the same credit pool. A scenario with a schedule trigger also spends 1 credit every time it checks — a 15-minute schedule is 96 trigger credits per day.</p>
+
+          <div class="callout verdict">
+            <span class="callout-label">Our recommendation</span>
+            <p>Start on <strong>Make Free</strong>. Build the onboarding scenario plus one other automation, and watch the execution log for a month. If you hit the 2-scenario wall or need faster scheduling, move to <strong>Core at $12/mo billed annually ($16 monthly)</strong> — the 10,000 credits are far more than onboarding will ever use. Do not pay for Pro ($21/mo) unless you specifically need priority execution or full-text log search.</p>
+          </div>
+
+          <h2 id="downsides">Downsides and when NOT to use Make for onboarding</h2>
+          <ul>
+            <li><strong>You are not a high-volume client shop.</strong> Under ~3 new clients a month, a checklist and a saved Gmail template take 10 minutes and cost nothing. Automate when the copy-paste errors start costing you real time.</li>
+            <li><strong>You need instant, event-driven intake.</strong> Google Forms is polled; on Free it waits up to 15 minutes. If instant matters, use a form/webhook that posts directly (many form tools support webhooks) or move to a paid Make plan with smaller intervals.</li>
+            <li><strong>You need data to stay on your own server.</strong> Make runs in the cloud. If client data cannot leave your infrastructure, self-hosted n8n (Community Edition, Sustainable Use License) is the closer fit — see our <a href="free-zapier-alternative-self-hosted.html">self-hosted Zapier alternatives breakdown</a>.</li>
+            <li><strong>You want contracts and payment collection inside onboarding.</strong> Make can call e-sign or invoice tools, but that is another paid subscription. Start with email links and add tools only when a client asks.</li>
+            <li><strong>Be careful with Make Code.</strong> The Code app costs 2 credits per second of execution — a few seconds of JavaScript can cost more than ten regular modules. Stick to native modules and routers for onboarding.</li>
+            <li><strong>Error handling is manual.</strong> By default, a failed module stops the rest of the run. Add error handlers to the modules that depend on external permissions (Drive, Gmail) before you rely on the scenario.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>Is Make.com’s free plan enough for client onboarding?</summary>
+            <div class="faq-body"><p>For many small teams, yes. Make’s Free plan includes 1,000 credits per month and up to 2 active scenarios with a 15-minute minimum scheduled interval. A lean onboarding scenario costs about 8 credits per new client, so 10 clients a month use roughly 80 credits. Upgrade to Core ($12/month billed annually at the 10,000-credit tier) when you need more than two active scenarios, minute-level scheduling or the Make API.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How many credits does a client onboarding scenario use in Make.com?</summary>
+            <div class="faq-body"><p>In this blueprint, eight billable modules run per onboarding: the Google Forms trigger, Google Sheets add row, Google Drive create folder, Google Drive share, Gmail send, Slack message, Kit add subscriber and Google Calendar event. Each module action costs 1 credit, so one onboarding run costs about 8 credits. Routers and filters cost 0 credits.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does Kit’s free plan include the welcome email sequence?</summary>
+            <div class="faq-body"><p>No. Kit’s Free plan covers up to 10,000 subscribers, unlimited forms, landing pages and broadcasts, but visual automations and automated email sequences are not included. That requires Creator, which starts at $33/month billed annually ($390/year) for 1,000 subscribers, or $39/month on monthly billing, as listed on kit.com/pricing in December 2026.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Can Make.com connect to Google Forms?</summary>
+            <div class="faq-body"><p>Yes. Make has a Google Forms “Watch Responses” trigger. It polls for new form submissions; on Make’s Free plan scheduled scenarios run at a 15-minute minimum interval, so a new response can take up to about 15 minutes to start the scenario.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What is the cheapest way to send a 12-email onboarding sequence?</summary>
+            <div class="faq-body"><p>If you already pay for Kit Creator ($33/month billed annually for 1,000 subscribers), use Kit’s visual automations. If you want zero monthly SaaS, self-host n8n (free Community Edition under the Sustainable Use License) and use a Schedule trigger to send each email from Gmail; you pay only for the server (roughly €4.50–€6/month for a small VPS) and your own upkeep time. A manually scheduled Gmail broadcast series is the middle option.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources (all checked 27 December 2026)</h2>
+            <ol>
+              <li>Make.com pricing &amp; plan limits — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a></li>
+              <li>Make Help — operations/credits reference — <a href="https://help.make.com/operations" rel="noopener" target="_blank">help.make.com/operations</a> · Extra credits (25% additional cost, validity) — <a href="https://help.make.com/extra-credits" rel="noopener" target="_blank">help.make.com/extra-credits</a></li>
+              <li>Make integrations directory (Google Forms, Google Sheets, Google Drive, Gmail, Slack, Google Calendar, Kit) — <a href="https://www.make.com/en/integrations" rel="noopener" target="_blank">make.com/en/integrations</a></li>
+              <li>Kit pricing (Free, Creator $33/mo annual, Pro $66/mo annual at 1,000 subscribers) — <a href="https://kit.com/pricing" rel="noopener" target="_blank">kit.com/pricing</a></li>
+              <li>Kit Help Center — “The Kit Free plan” (updated 23 Sep 2026) — <a href="https://help.kit.com/en/articles/16627071-the-kit-free-plan" rel="noopener" target="_blank">help.kit.com/en/articles/16627071-the-kit-free-plan</a></li>
+              <li>n8n Community license (Sustainable Use License) — <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io/n8n-community-license</a></li>
+            </ol>
+            <p class="src-note">Method: desk research against the vendor pages above. Figures are USD list prices before tax. Workflow modules follow Make’s documented apps; no paid Make account was used to run this scenario before publication.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>AI-assisted draft reviewed against official vendor pricing pages. We publish the date we verified every figure and do not claim hands-on time we did not spend. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="make-vs-zapier-small-business.html">
+            <span class="cat-chip compare">Comparisons</span>
+            <strong>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</strong>
+            <span>12 min · Same 4-action workflow, 1k vs 10k runs</span>
+          </a>
+          <a class="related-card" href="automate-invoice-reminders-n8n.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</strong>
+            <span>11 min · 4-stage reminder ladder + starter JSON</span>
+          </a>
+          <a class="related-card" href="free-zapier-alternative-self-hosted.html">
+            <span class="cat-chip alternatives">Alternatives</span>
+            <strong>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</strong>
+            <span>14 min · n8n, Activepieces, Windmill, Node-RED, Kestra, Huginn</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tool-cta-card" aria-labelledby="tool-cta-title">
+        <div>
+          <p class="kicker">Free Flowwren tools</p>
+          <h2 id="tool-cta-title">Build it in the next hour</h2>
+          <p>Start with the 8-credit Make checklist and the paste-ready onboarding emails — then price your volume in the calculator.</p>
+        </div>
+        <div class="tool-cta-links">
+          <a class="btn primary" href="../tools/templates.html#tpl-onboarding">Onboarding checklist ↓</a>
+          <a class="btn" href="../tools/email-scripts.html#onboarding">Onboarding emails →</a>
+          <a class="btn" href="../tools/automation-cost-calculator.html">Cost calculator →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="../tools/automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="../tools/templates.html">Free templates</a></li>
+            <li><a href="../tools/email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

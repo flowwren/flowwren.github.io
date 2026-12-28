@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS) — Flowwren</title>
+  <meta name="description" content="Build a 4-stage invoice reminder workflow in n8n using Google Sheets, a Code node and Gmail: due day, +3, +7 and +14 days. Download the starter workflow JSON, see the sheet columns and compare the real monthly cost of self-hosted n8n vs n8n Cloud, Make and Zapier.">
+  <link rel="canonical" href="https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)">
+  <meta property="og:description" content="A 4-stage invoice reminder ladder built with n8n, Google Sheets and Gmail — with starter workflow JSON and honest cost math.">
+  <meta property="og:url" content="https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:section" content="Workflows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)">
+  <meta name="twitter:description" content="4-stage invoice reminder ladder in n8n — starter JSON, sheet columns and honest cost math.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html#article",
+        "headline": "How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)",
+        "description": "Build a 4-stage invoice reminder ladder (due day, +3, +7, +14 days) in n8n with Google Sheets, a Code node, Gmail and an optional Slack escalation. Includes the sheet schema, Code node logic, downloadable starter workflow JSON, and an honest monthly cost comparison of self-hosted n8n, n8n Cloud, Make and Zapier.",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "inLanguage": "en",
+        "articleSection": "Workflows",
+        "keywords": "automate invoice reminders with n8n, n8n invoice reminder workflow, n8n google sheets gmail, free invoice reminder automation, self-hosted n8n",
+        "image": "https://flowwren.github.io/assets/og-default.png",
+        "author": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/about.html" },
+        "publisher": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "mainEntityOfPage": "https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a paid n8n Cloud plan to automate invoice reminders?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The n8n Community Edition is free to self-host for internal business use under the Sustainable Use License, with no execution cap. If you prefer n8n Cloud, the Starter plan is €20/month billed annually (€24 monthly) for 2,500 executions a month — and a single daily scheduled run only uses about 30 executions a month, no matter how many invoices it emails." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does this invoice reminder setup cost per month?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Software: €0 for self-hosted n8n Community Edition. Server: a 2 vCPU / 4 GB / 40 GB VPS such as Hetzner's CX23 was listed at €5.49 per month net in the EU in November 2026, plus optional backups (+20%), IPv4 and VAT. If you already run a server, the marginal cost is €0. For comparison, Make Core is $12/month billed annually for 10,000 credits, and Zapier Professional starts at $19.99/month billed annually for 750 tasks." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 4-stage reminder ladder decide who gets an email?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Code node compares today's date with each row's due_date and computes how many days overdue the invoice is. Stage 1 fires at 0 days overdue, stage 2 at 3 days, stage 3 at 7 days and stage 4 at 14 days. It skips rows marked Paid or Written off, skips any invoice whose reminder_stage is already at or above the due stage, and if an invoice was added late it jumps straight to the latest due stage. After each email the workflow writes the new reminder_stage and last_reminder_date back to the sheet, so no stage is sent twice." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can n8n send invoice reminders through Gmail?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. n8n has a native Gmail node that connects with Google OAuth and sends the email using fields from the Code node (recipient, subject, body). You can swap it for the Email/SMTP node if you use another provider. Free Gmail accounts have daily sending limits, so use a Google Workspace or dedicated accounts mailbox for accounts receivable." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this workflow reconcile Stripe payments automatically?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not out of the box. The starter workflow reads the status column from Google Sheets and can include a payment link column in each email. To mark invoices paid automatically, add a Stripe trigger or webhook that updates the sheet's status field to Paid; that is a separate workflow you can attach to the same sheet." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://flowwren.github.io/#workflows" },
+          { "@type": "ListItem", "position": 3, "name": "Automate Invoice Reminders with n8n", "item": "https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="../tools/automation-cost-calculator.html">Calculator</a>
+        <a href="../tools/templates.html">Templates</a>
+        <a href="../tools/email-scripts.html">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#workflows">Workflows</a><span aria-hidden="true">/</span>
+          <span>Invoice reminders with n8n</span>
+        </nav>
+        <div class="article-topline">
+          <span class="cat-chip workflows">Workflows</span>
+          <span class="muted small">Published 27 Dec 2026</span>
+          <span class="muted small">· 11 min read</span>
+        </div>
+        <h1>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</h1>
+        <p class="article-dek">One daily run checks your invoice sheet, decides who is due a nudge, sends the right email stage (due day, +3, +7, +14) through Gmail and writes the stage back. No Zapier bill, no per-task meter — just a Google Sheet, a Code node and a server you may already have.</p>
+        <div class="article-meta">
+          <span>By <strong>Flowwren Editorial</strong></span>
+          <span>Pricing verified <strong>27 Dec 2026</strong></span>
+          <span>AI-assisted, editorially reviewed</span>
+        </div>
+        <div class="verify-box" role="note" aria-label="Verification details">
+          <span><b>Pricing checked</b> 27 Dec 2026</span>
+          <span><b>Vendor pages</b> n8n.io/pricing · docs.n8n.io · make.com · zapier.com</span>
+          <span><b>Template status</b> Starter JSON included — not run against a live account before publication</span>
+        </div>
+        <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links in this guide may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+      </header>
+
+      <p class="tool-strip" role="note">
+        <strong>Free with this guide</strong>
+        <a href="../assets/templates/n8n-invoice-reminders.json" download>Download the n8n JSON ↓</a>
+        <span class="strip-sep">·</span>
+        <a href="../tools/email-scripts.html#invoice-reminders">4-stage emails (Friendly / Firm) →</a>
+        <span class="strip-sep">·</span>
+        <a href="../tools/automation-cost-calculator.html">Cost calculator →</a>
+      </p>
+
+      <nav class="toc" aria-label="In this guide">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#verdict">The 5-second answer</a></li>
+          <li><a href="#cost">What it costs: self-hosted vs Cloud</a></li>
+          <li><a href="#workflow">The workflow diagram</a></li>
+          <li><a href="#sheet">The Invoices sheet</a></li>
+          <li><a href="#code">The Code node (reminder logic)</a></li>
+          <li><a href="#steps">Step-by-step build</a></li>
+          <li><a href="#template">Starter workflow JSON</a></li>
+          <li><a href="#volume">Cost at 250 / 1,000 reminders</a></li>
+          <li><a href="#downsides">Downsides — when not to use n8n</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <div class="prose">
+          <div class="summary-card" id="verdict">
+            <h2>The 5-second answer</h2>
+            <ul>
+              <li><span class="pick">Free stack</span> <strong>n8n Community Edition</strong> self-hosted (Sustainable Use License, no execution cap) + Google Sheets + Gmail — software cost <strong>€0</strong>.</li>
+              <li><span class="pick">Real bill</span> a small VPS at roughly <strong>€5.49/mo net</strong> (Hetzner CX23, 2 vCPU / 4 GB / 40 GB, EU list, Nov 2026) — or €0 if you already run a server.</li>
+              <li><span class="pick">No server?</span> <strong>n8n Cloud Starter</strong> €20/mo annual (€24 monthly) for 2,500 executions — a daily run is only ~30 executions/month. If you would rather not self-host, <strong>Make Core at $12/mo</strong> is cheaper for this specific job.</li>
+              <li><span class="pick avoid">Caveat</span> the included JSON template is built from n8n’s documented node parameters and has <strong>not</strong> been run against a live account before publication — test each node in the editor before activating.</li>
+            </ul>
+          </div>
+
+          <p class="lead">Late invoices are a process problem: nobody wants to write the awkward second email, so it slips a week. A reminder ladder fixes that with zero judgement — the stage is decided by the calendar, the copy is already written, and the sheet records what was sent. This guide builds that ladder in n8n because n8n counts a whole workflow run as <strong>one execution</strong>, regardless of how many invoices it emails in that run. That is the opposite of Zapier’s task meter and Make’s credit meter.</p>
+
+          <h2 id="cost">What it actually costs (checked 27 Dec 2026)</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>n8n pricing, checked on n8n.io/pricing 27 Dec 2026. EUR list prices, excluding tax.</caption>
+              <thead>
+                <tr><th>Option</th><th class="num">Annual billing</th><th class="num">Monthly billing</th><th>Included</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Community Edition</strong> (self-hosted)</td><td class="num">€0 software</td><td class="num">€0 software</td><td>Unlimited executions, unlimited workflows, all integrations; Sustainable Use License (internal business use)</td></tr>
+                <tr><td><strong>Cloud Starter</strong></td><td class="num">€20/mo (€240/yr)</td><td class="num">€24/mo</td><td>2,500 executions/mo, 1 shared project, 5 concurrent executions, unlimited users</td></tr>
+                <tr><td><strong>Cloud Pro</strong></td><td class="num">€50/mo (€600/yr)</td><td class="num">€60/mo</td><td>10,000 executions/mo, 3 shared projects, up to 50 concurrent executions, 7-day insights</td></tr>
+                <tr><td><strong>Cloud Business</strong> (self-hosted only)</td><td class="num">€667/mo</td><td class="num">€800/mo</td><td>40,000 executions/mo, SSO/LDAP, Git, queue mode, multiple environments</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">n8n Cloud has a free trial (no card; 1,000 executions, 5 concurrent, 180-second timeout) rather than a free tier. Self-hosted Community Edition needs a server: n8n’s Docker Compose guide recommends at least 4 GB RAM and 2 vCPUs. <a href="https://n8n.io/" data-aff="n8n" target="_blank" rel="noopener">Open n8n.io ↗</a></p>
+
+          <div class="stat-grid">
+            <div class="stat accent">
+              <div class="stat-label">Self-hosted software</div>
+              <div class="stat-value">€0/mo</div>
+              <p class="stat-detail">Community Edition, unlimited executions under the Sustainable Use License.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Small VPS (Hetzner CX23)</div>
+              <div class="stat-value">€5.49/mo</div>
+              <p class="stat-detail">2 vCPU / 4 GB / 40 GB NVMe, EU list price net, Nov 2026. Add backups (+20%), IPv4 and VAT.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Daily runs per month</div>
+              <div class="stat-value">~30</div>
+              <p class="stat-detail">One execution covers every invoice due a reminder that day.</p>
+            </div>
+          </div>
+
+          <h2 id="workflow">The workflow: 7 nodes, 1 execution per day</h2>
+          <p>The schedule fires once each morning. One execution reads the whole sheet, the Code node builds one email per invoice that is due a stage today, Gmail sends them in sequence, the sheet records the new stage, and Slack gets a heads-up when an invoice reaches stage 3 or later.</p>
+
+          <ol class="flow" aria-label="n8n invoice reminder workflow diagram">
+            <li>
+              <div class="flow-body"><strong>Schedule Trigger — every day at 09:00</strong><span>One production execution per day (≈30/month). Set your instance timezone before activating.</span></div>
+              <span class="flow-tag trigger">Trigger · 1 execution/day</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Google Sheets — Get Row(s)</strong><span>Read the <code>Invoices</code> tab: due_date, status, reminder_stage, client email, amount, payment link.</span></div>
+              <span class="flow-tag action">Data</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Code — Plan reminders</strong><span>Compute days overdue, pick stage 1–4, skip Paid/Written off and already-sent stages, build subject + body.</span></div>
+              <span class="flow-tag logic">Logic</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Gmail — Send Reminder Email</strong><span>Sends one email per output item to <code>client_email</code> with the stage-specific subject and body.</span></div>
+              <span class="flow-tag action">Email</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Google Sheets — Update Reminder Stage</strong><span>Match on <code>invoice_id</code>; write <code>reminder_stage</code> and <code>last_reminder_date</code>.</span></div>
+              <span class="flow-tag action">Update</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>IF — Escalate? (stage ≥ 3)</strong><span>True when the invoice is 7+ days overdue; False does nothing.</span></div>
+              <span class="flow-tag logic">Filter</span>
+            </li>
+            <li>
+              <div class="flow-body"><strong>Slack — Alert (optional)</strong><span>Posts the invoice number, client, amount and days overdue to your finance channel.</span></div>
+              <span class="flow-tag action">Optional</span>
+            </li>
+          </ol>
+
+          <h2 id="sheet">Step 1 — The Invoices sheet (columns)</h2>
+          <p>Create a Google Sheet with one tab named <code>Invoices</code> and these header row (row 1) columns. Keep the header names exactly — the Code node reads them by name.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Invoice tracker schema. Dates as YYYY-MM-DD for predictable parsing.</caption>
+              <thead>
+                <tr><th>Column</th><th>Example</th><th>Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>invoice_id</code></td><td>INV-2026-001</td><td>Unique key; the update node matches on this</td></tr>
+                <tr><td><code>client_name</code></td><td>Acme Studio</td><td>Used in the greeting</td></tr>
+                <tr><td><code>client_email</code></td><td>billing@acme.example</td><td>Recipient</td></tr>
+                <tr><td><code>invoice_no</code></td><td>INV-2026-001</td><td>Printed in subject and body</td></tr>
+                <tr><td><code>amount</code></td><td>1200</td><td>Number, no currency symbol</td></tr>
+                <tr><td><code>currency</code></td><td>USD</td><td>3-letter code</td></tr>
+                <tr><td><code>issue_date</code></td><td>2026-11-28</td><td>Reference only</td></tr>
+                <tr><td><code>due_date</code></td><td>2026-12-12</td><td>YYYY-MM-DD — the clock starts here</td></tr>
+                <tr><td><code>status</code></td><td>Open</td><td><code>Open</code>, <code>Paid</code> or <code>Written off</code> (not case-sensitive)</td></tr>
+                <tr><td><code>reminder_stage</code></td><td>0</td><td>Starts at 0; the workflow writes 1–4 after each send</td></tr>
+                <tr><td><code>last_reminder_date</code></td><td>2026-12-14</td><td>Written by the workflow</td></tr>
+                <tr><td><code>payment_link</code></td><td>https://buy.stripe.com/…</td><td>Optional; appended to the email when present</td></tr>
+                <tr><td><code>sender_name</code></td><td>Flowwren Billing</td><td>Optional; used in the email signature</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For a safe first test, add three rows: one due today (stage 1), one due 8 days ago (stage 3) and one <code>Paid</code> invoice. After the first run, the two open invoices should have received the right stage and the paid one should be untouched.</p>
+
+          <h2 id="code">Step 2 — The reminder logic (Code node)</h2>
+          <p>The ladder has four stages: <strong>stage 1</strong> on the due date (a friendly nudge), <strong>stage 2</strong> at 3 days overdue, <strong>stage 3</strong> at 7 days, <strong>stage 4</strong> at 14 days (final notice). The Code node sends at most one email per invoice per day and never repeats a stage. If you add a very late invoice (say 20 days overdue with <code>reminder_stage = 0</code>), it jumps straight to stage 4 instead of spamming four days of catch-up emails.</p>
+
+          <div class="code-block">
+            <div class="code-head"><span>Code node — Plan reminders (JavaScript)</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>// Plan reminders — 4-stage ladder: due day (1), +3 (2), +7 (3), +14 (4)
+// Input: rows from the "Invoices" Google Sheet. Output: one email per invoice due a reminder today.
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const fmt = (d) =&gt; d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+const out = [];
+
+for (const item of $input.all()) {
+  const r = item.json;
+  const status = String(r.status || '').toLowerCase();
+  if (status === 'paid' || status === 'written off') continue;
+
+  const due = new Date(r.due_date);
+  if (isNaN(due.getTime())) continue;
+  due.setHours(0, 0, 0, 0);
+
+  const daysOverdue = Math.floor((today - due) / 86400000);
+  const dueStage = daysOverdue &gt;= 14 ? 4 : daysOverdue &gt;= 7 ? 3 : daysOverdue &gt;= 3 ? 2 : daysOverdue &gt;= 0 ? 1 : 0;
+  const prev = Number(r.reminder_stage || 0);
+
+  // Not due yet, already finished, or already sent at this stage
+  if (dueStage === 0 || prev &gt;= 4 || prev &gt;= dueStage) continue;
+
+  // If we are behind (e.g. invoice added late), jump straight to the latest due stage
+  const stage = Math.max(prev + 1, dueStage);
+  const amount = Number(r.amount || 0);
+  const amountText = (r.currency || 'USD') + ' ' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const dueText = fmt(due);
+  const pay = r.payment_link ? `\n\nPay here: ${r.payment_link}` : '';
+  const sign = `\n\nThank you,\n${r.sender_name || 'Accounts Receivable'}`;
+
+  const copy = {
+    1: {
+      subject: `Quick reminder: invoice ${r.invoice_no} (due ${dueText})`,
+      body: `Hi ${r.client_name},\n\nJust a friendly reminder that invoice ${r.invoice_no} for ${amountText} was due on ${dueText}.${pay}\n\nIf payment is already on its way, please ignore this note.`
+    },
+    2: {
+      subject: `Following up: invoice ${r.invoice_no} is 3 days overdue`,
+      body: `Hi ${r.client_name},\n\nInvoice ${r.invoice_no} for ${amountText} was due on ${dueText} and is now 3 days past due.${pay}\n\nIf something looks wrong on the invoice, reply to this email and we will sort it out today.`
+    },
+    3: {
+      subject: `Invoice ${r.invoice_no} is 7 days past due — can we help?`,
+      body: `Hi ${r.client_name},\n\nInvoice ${r.invoice_no} for ${amountText} is now 7 days past due (due date: ${dueText}).${pay}\n\nPlease let us know if there is anything blocking payment.`
+    },
+    4: {
+      subject: `Final notice: invoice ${r.invoice_no} (14+ days overdue)`,
+      body: `Hi ${r.client_name},\n\nThis is a final reminder that invoice ${r.invoice_no} for ${amountText} is more than 14 days past due (due date: ${dueText}).${pay}\n\nPlease settle this invoice or reply to arrange a payment plan.`
+    }
+  }[stage];
+
+  out.push({
+    json: {
+      invoice_id: r.invoice_id,
+      client_name: r.client_name,
+      client_email: r.client_email,
+      invoice_no: r.invoice_no,
+      amount: r.amount,
+      currency: r.currency,
+      due_date: r.due_date,
+      days_overdue: daysOverdue,
+      stage,
+      subject: copy.subject,
+      body: copy.body + sign,
+      sent_date: today.toISOString().slice(0, 10)
+    }
+  });
+}
+
+return out;</code></pre>
+          </div>
+
+          <h2 id="steps">Step-by-step build (about 30–45 minutes)</h2>
+          <ol class="steps">
+            <li>
+              <h3>Import the starter workflow</h3>
+              <p>In n8n: <em>Workflows → Add workflow → ⋯ menu → Import from File</em> and choose <code>n8n-invoice-reminders.json</code> (download link below). Everything stays inactive until you switch it on.</p>
+            </li>
+            <li>
+              <h3>Connect Google Sheets</h3>
+              <p>Open <strong>Read Invoices</strong> → create a Google Sheets credential (OAuth) → select your spreadsheet and the <code>Invoices</code> tab. Then open <strong>Update Reminder Stage</strong> → same spreadsheet and tab. Confirm “Column to match on” is <code>invoice_id</code>, and the values for <code>invoice_id</code>, <code>reminder_stage</code> and <code>last_reminder_date</code> reference the <strong>Plan reminders</strong> node (they are pre-filled in the template).</p>
+            </li>
+            <li>
+              <h3>Review the Code node</h3>
+              <p>Open <strong>Plan reminders</strong> and click <em>Test step</em> with your three sample rows. You should see items only for the two open invoices whose due date has arrived — with the correct <code>stage</code>, <code>subject</code> and <code>body</code>. Edit the thresholds or wording here if your payment terms differ (e.g., net 30 with a 5-day grace period).</p>
+            </li>
+            <li>
+              <h3>Connect Gmail (or SMTP)</h3>
+              <p>Open <strong>Send Reminder Email</strong> → create a Gmail OAuth credential → send a test to your own address first. The template maps <code>{{ $json.client_email }}</code>, <code>{{ $json.subject }}</code> and <code>{{ $json.body }}</code>. Prefer another provider? Replace the node with <strong>Send Email</strong> (SMTP) and keep the same three fields.</p>
+            </li>
+            <li>
+              <h3>Optional: Slack escalation</h3>
+              <p>Open <strong>Slack Alert</strong> → connect Slack → pick your finance channel. The IF node sends it only when <code>stage ≥ 3</code>, i.e., 7+ days overdue. If you do not use Slack, delete the IF and Slack nodes — the rest of the workflow is unaffected.</p>
+            </li>
+            <li>
+              <h3>Set your timezone before activating</h3>
+              <p>The Schedule Trigger fires at 09:00 in the instance’s timezone. Self-hosted: set <code>GENERIC_TIMEZONE=Asia/Seoul</code> (or your zone) in the environment, and set the workflow’s timezone in its settings. n8n Cloud: adjust the workflow timezone in settings.</p>
+            </li>
+            <li>
+              <h3>Dry run, then activate</h3>
+              <p>Do a manual <em>Execute workflow</em> first and check: an email reached your test address, the sheet’s <code>reminder_stage</code> and <code>last_reminder_date</code> updated, the Paid row untouched. Then toggle the workflow to <strong>Active</strong>. Manual editor runs do not count toward Cloud’s production execution quota; scheduled runs do.</p>
+            </li>
+          </ol>
+
+          <div class="callout catch">
+            <span class="callout-label">Test before you trust it</span>
+            <p>We built the starter JSON from n8n’s documented node parameters (Schedule Trigger, Google Sheets v4, Code v2, Gmail v2, IF, Slack). We did <strong>not</strong> run it against a live Google/Slack account before publishing — so on first import, open every node once to confirm your n8n version kept the credential and column mappings, and run it against test rows with your own email address in <code>client_email</code>. n8n versions change node versions often; if a node shows a “node version” notice, re-select the spreadsheet/sheet from its dropdown.</p>
+          </div>
+
+          <h2 id="template">Download the starter workflow JSON</h2>
+          <p>The file below contains all 7 nodes, the Code node logic above, the connections, and the Gmail/Sheets expressions pre-wired. It is inactive by default and has placeholder spreadsheet and Slack IDs — you pick your own from dropdowns after import.</p>
+          <p><a class="btn primary" href="../assets/templates/n8n-invoice-reminders.json" download>Download n8n-invoice-reminders.json ↓</a></p>
+          <details class="template">
+            <summary>View the raw JSON (for copy-paste import)</summary>
+            <div class="template-body">
+              <div class="code-block">
+                <div class="code-head"><span>n8n-invoice-reminders.json — preview</span><button class="copy-btn" type="button">Copy</button></div>
+                <pre><code>{
+  "name": "Invoice Reminder Ladder (Sheets + Gmail)",
+  "nodes": [
+    { "name": "Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1.2,
+      "parameters": { "rule": { "interval": [ { "field": "days", "daysInterval": 1, "triggerAtHour": 9, "triggerAtMinute": 0 } ] } } },
+    { "name": "Read Invoices", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5 },
+    { "name": "Plan reminders", "type": "n8n-nodes-base.code", "typeVersion": 2 },
+    { "name": "Send Reminder Email", "type": "n8n-nodes-base.gmail", "typeVersion": 2.1 },
+    { "name": "Update Reminder Stage", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5 },
+    { "name": "Escalate?", "type": "n8n-nodes-base.if", "typeVersion": 1 },
+    { "name": "Slack Alert", "type": "n8n-nodes-base.slack", "typeVersion": 2.2 }
+  ]
+}
+// Abbreviated preview — download the file above for the complete, importable JSON.</code></pre>
+              </div>
+            </div>
+          </details>
+
+          <h2 id="volume">Cost at 250 and 1,000 reminder emails a month</h2>
+          <p>This is where n8n’s execution-based pricing separates from task- and credit-based tools. One daily run = about 30 executions a month on <strong>any</strong> n8n plan, even if it sends 100 emails in that run. Zapier and Make meter each action instead, so the bill grows with the number of invoices.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Estimated monthly list cost to send 1,000 reminders/month (annual billing where noted; USD/EUR before tax). Arithmetic is ours, based on each vendor’s published counting rules.</caption>
+              <thead>
+                <tr><th>Tool</th><th>How it counts</th><th class="num">1,000 reminders/mo</th><th class="num">250 reminders/mo</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>n8n self-hosted</strong></td>
+                  <td>1 execution per daily run (~30/mo), no cap</td>
+                  <td class="num">€0 software + ~€5.49 VPS</td>
+                  <td class="num">€0 software + ~€5.49 VPS</td>
+                </tr>
+                <tr>
+                  <td><strong>n8n Cloud Starter</strong></td>
+                  <td>2,500 executions/mo (€20 annual, €24 monthly)</td>
+                  <td class="num">€20</td>
+                  <td class="num">€20</td>
+                </tr>
+                <tr>
+                  <td><strong>Make Core</strong></td>
+                  <td>Credits: ~5 per reminder (trigger, sheet read, code, Gmail, sheet update)</td>
+                  <td class="num">5,000 credits → $12 (10k tier)</td>
+                  <td class="num">1,250 credits → $12</td>
+                </tr>
+                <tr>
+                  <td><strong>Zapier Professional</strong></td>
+                  <td>Tasks: ~3 per reminder (sheet lookup, Gmail send, sheet update; trigger &amp; filter free)</td>
+                  <td class="num">3,000 tasks → $89 (5k tier)</td>
+                  <td class="num">750 tasks → $19.99</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Sources: n8n.io/pricing · make.com/en/pricing · zapier.com/pricing and zapier.com/pricing/rates (checked 27 Dec 2026). Make credits: every module action = 1 credit, triggers count 1 per run. Zapier tasks: each successful app action = 1 task; triggers and built-in filter/formatter steps = 0 tasks. VPS: Hetzner CX23 €5.49/mo net, EU, Nov 2026 list (plus backups/IPv4/VAT).</p>
+
+          <div class="callout verdict">
+            <span class="callout-label">The honest verdict</span>
+            <p><strong>Zero monthly SaaS is real only if you already run a server or are happy to own one.</strong> At 1,000 reminders/month, self-hosted n8n (~€5.49/mo VPS) beats Make Core ($12) and Zapier ($89). At 250 reminders/month, the gap between self-hosted n8n (~€5.49) and Make Core ($12) is under €7 — not worth learning Docker for. Choose self-hosted n8n because you want <em>no per-step meter</em> and data on your own box; choose Make Core if you want zero servers at the lowest price; choose n8n Cloud if you want the n8n workflow without the ops.</p>
+          </div>
+
+          <h2 id="downsides">Downsides and when NOT to use n8n for this</h2>
+          <ul>
+            <li><strong>Your accounting tool already sends reminders.</strong> QuickBooks, Xero and Zoho Books have built-in invoice reminders — use them unless you need custom stages or your invoices live in a spreadsheet.</li>
+            <li><strong>You will not maintain a server.</strong> Updates, backups of the n8n database + encryption key, OAuth re-consent and uptime are on you. A managed plan or Make is cheaper than a broken reminder system.</li>
+            <li><strong>You send fewer than ~20 invoices a month.</strong> A saved Gmail template and a calendar reminder take two minutes; automate when the awkwardness, not the volume, is the problem.</li>
+            <li><strong>Payment reconciliation is out of scope.</strong> Someone still has to mark invoices <code>Paid</code> (or add a separate Stripe webhook workflow to update the sheet). If the sheet goes stale, clients get reminders they already paid.</li>
+            <li><strong>Free Gmail sending limits.</strong> Use Google Workspace or a dedicated accounts-receivable mailbox for professional deliverability; keep the cadence polite (4 emails over 14 days is already firm).</li>
+            <li><strong>Legal tone.</strong> Check that your reminder cadence and wording fit your contract and local rules; stage 4 should read as a final notice, not a threat.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>Do I need a paid n8n Cloud plan to automate invoice reminders?</summary>
+            <div class="faq-body"><p>No. The n8n Community Edition is free to self-host for internal business use under the Sustainable Use License, with no execution cap. If you prefer n8n Cloud, the Starter plan is €20/month billed annually (€24 monthly) for 2,500 executions a month — and a single daily scheduled run only uses about 30 executions a month, no matter how many invoices it emails.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How much does this invoice reminder setup cost per month?</summary>
+            <div class="faq-body"><p>Software: €0 for self-hosted n8n Community Edition. Server: a 2 vCPU / 4 GB / 40 GB VPS such as Hetzner’s CX23 was listed at €5.49 per month net in the EU in November 2026, plus optional backups (+20%), IPv4 and VAT. If you already run a server, the marginal cost is €0. For comparison, Make Core is $12/month billed annually for 10,000 credits, and Zapier Professional starts at $19.99/month billed annually for 750 tasks.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How does the 4-stage reminder ladder decide who gets an email?</summary>
+            <div class="faq-body"><p>The Code node compares today’s date with each row’s due_date and computes how many days overdue the invoice is. Stage 1 fires at 0 days overdue, stage 2 at 3 days, stage 3 at 7 days and stage 4 at 14 days. It skips rows marked Paid or Written off, skips any invoice whose reminder_stage is already at or above the due stage, and if an invoice was added late it jumps straight to the latest due stage. After each email the workflow writes the new reminder_stage and last_reminder_date back to the sheet, so no stage is sent twice.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Can n8n send invoice reminders through Gmail?</summary>
+            <div class="faq-body"><p>Yes. n8n has a native Gmail node that connects with Google OAuth and sends the email using fields from the Code node (recipient, subject, body). You can swap it for the Email/SMTP node if you use another provider. Free Gmail accounts have daily sending limits, so use a Google Workspace or dedicated accounts mailbox for accounts receivable.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does this workflow reconcile Stripe payments automatically?</summary>
+            <div class="faq-body"><p>Not out of the box. The starter workflow reads the status column from Google Sheets and can include a payment link column in each email. To mark invoices paid automatically, add a Stripe trigger or webhook that updates the sheet’s status field to Paid; that is a separate workflow you can attach to the same sheet.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources (all checked 27 December 2026)</h2>
+            <ol>
+              <li>n8n pricing (Community Edition; Cloud Starter €20/€24, Pro €50/€60, Business €667/€800) — <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a></li>
+              <li>n8n Community license &amp; License FAQ (Sustainable Use License) — <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io/n8n-community-license</a></li>
+              <li>n8n Docs — Docker Compose install requirements (4 GB RAM, 2 vCPU) — <a href="https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose" rel="noopener" target="_blank">docs.n8n.io/deploy</a></li>
+              <li>n8n nodes documentation: Schedule Trigger, Google Sheets, Code, Gmail, If, Slack — <a href="https://docs.n8n.io/integrations/builtin/core-nodes/" rel="noopener" target="_blank">docs.n8n.io/integrations</a></li>
+              <li>Make.com pricing &amp; credits rules (Core $12/mo annual, 10,000 credits; triggers 1 credit) — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a></li>
+              <li>Zapier pricing &amp; task usage rates (Professional $19.99/mo annual for 750 tasks; triggers and built-in tools = 0 tasks) — <a href="https://zapier.com/pricing" rel="noopener" target="_blank">zapier.com/pricing</a> · <a href="https://zapier.com/pricing/rates" rel="noopener" target="_blank">zapier.com/pricing/rates</a></li>
+              <li>Hetzner Cloud price list (CX23 €5.49/mo net, Nov 2026) — <a href="https://cloudtally.eu/hetzner-cloud-prices" rel="noopener" target="_blank">cloudtally.eu/hetzner-cloud-prices</a> (third-party tracker of Hetzner list prices)</li>
+            </ol>
+            <p class="src-note">Method: desk research against official pricing pages and n8n node documentation. The starter workflow JSON was generated and syntax-validated, but was not executed against a live Google or Slack account before publication — test it in the editor before activating. Prices are list prices before tax.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>AI-assisted draft reviewed against official vendor pricing pages and n8n documentation. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="automate-client-onboarding-make.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</strong>
+            <span>12 min · 8 credits per client on the free plan</span>
+          </a>
+          <a class="related-card" href="free-zapier-alternative-self-hosted.html">
+            <span class="cat-chip alternatives">Alternatives</span>
+            <strong>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</strong>
+            <span>14 min · n8n, Activepieces, Windmill, Node-RED, Kestra, Huginn</span>
+          </a>
+          <a class="related-card" href="make-vs-zapier-small-business.html">
+            <span class="cat-chip compare">Comparisons</span>
+            <strong>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</strong>
+            <span>12 min · Tasks vs credits vs executions</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tool-cta-card" aria-labelledby="tool-cta-title">
+        <div>
+          <p class="kicker">Free Flowwren tools</p>
+          <h2 id="tool-cta-title">From guide to inbox in five minutes</h2>
+          <p>Download the starter JSON, copy the 4-stage reminder emails in Friendly or Firm tone, and check what your volume costs.</p>
+        </div>
+        <div class="tool-cta-links">
+          <a class="btn primary" href="../assets/templates/n8n-invoice-reminders.json" download>Download n8n JSON ↓</a>
+          <a class="btn" href="../tools/email-scripts.html#invoice-reminders">Reminder emails →</a>
+          <a class="btn" href="../tools/automation-cost-calculator.html">Cost calculator →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="../tools/automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="../tools/templates.html">Free templates</a></li>
+            <li><a href="../tools/email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

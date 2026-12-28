@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math) — Flowwren</title>
+  <meta name="description" content="Make.com vs Zapier for small business, priced on the same 4-action workflow at 1,000 and 10,000 runs a month: Zapier tasks vs Make credits vs n8n executions, annual and monthly billing, fee traps and when Zapier is still the right choice.">
+  <link rel="canonical" href="https://flowwren.github.io/articles/make-vs-zapier-small-business.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)">
+  <meta property="og:description" content="Same workflow, same volume: Zapier $89 vs Make $12 at 1,000 runs; $289 vs $72 at 10,000 runs (annual billing). Plus where n8n changes the answer.">
+  <meta property="og:url" content="https://flowwren.github.io/articles/make-vs-zapier-small-business.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:section" content="Comparisons">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)">
+  <meta name="twitter:description" content="Tasks vs credits vs executions, converted at 1,000 and 10,000 runs a month.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://flowwren.github.io/articles/make-vs-zapier-small-business.html#article",
+        "headline": "Make.com vs Zapier for Small Business (Real Pricing & Task Math)",
+        "description": "Make.com vs Zapier for small business, priced on the same 4-action workflow at 1,000 and 10,000 runs a month: Zapier tasks vs Make credits vs n8n executions, annual and monthly billing, fee traps and when Zapier is still the right choice.",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "inLanguage": "en",
+        "articleSection": "Comparisons",
+        "keywords": "make.com vs zapier for small business, make.com vs zapier pricing, zapier tasks vs make credits, make vs zapier vs n8n",
+        "image": "https://flowwren.github.io/assets/og-default.png",
+        "author": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/about.html" },
+        "publisher": { "@type": "Organization", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "mainEntityOfPage": "https://flowwren.github.io/articles/make-vs-zapier-small-business.html",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/articles/make-vs-zapier-small-business.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which is cheaper for a small business, Make.com or Zapier?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Make.com is cheaper at almost every paid volume we modeled. On the same 4-action workflow, 1,000 runs a month costs $89/month on Zapier Professional (5,000-task tier, annual billing) versus $12/month on Make Core (10,000-credit tier, annual billing). At 10,000 runs a month, Zapier is $289/month versus Make at $72/month for the 80,000-credit tier. Monthly billing is 50% higher on Zapier and 33% higher on Make." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Make.com's free plan better than Zapier's free plan?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on shape. Make Free includes 1,000 credits/month (about 200 runs of a 5-module workflow) but only 2 active scenarios and a 15-minute minimum interval. Zapier Free includes 100 tasks/month (about 25 runs of a 4-action workflow) and two-step Zaps only — a trigger plus one action — so any multi-step workflow needs a paid plan. Make Free goes further if two scenarios are enough; Zapier Free is simpler but very small." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Zapier tasks and Make credits differ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A Zapier task is counted for each successful action in an app; triggers and built-in tools like Filter, Paths and Formatter count 0 tasks, and AI steps count 1 to 5 tasks each. A Make credit is counted for each module action, including the trigger, which costs 1 credit per run or check even when nothing new is found; routers, filters and error-handler directives are free, and the Make Code app costs 2 credits per second. n8n Cloud charges one execution per whole workflow run regardless of steps." }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I exceed my Zapier or Make plan limits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "On Make, scenarios stop once you reach your credit limit until you add credits or upgrade; extra credits cost 25% more than your plan rate and expire with your billing cycle. On Zapier, paid plans offer pay-per-task billing beyond the included tasks (Enterprise has annual task limits); check the rate shown on your plan before relying on it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I add n8n to the Make vs Zapier comparison?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, if your workflows have many steps or loops, or you want data on your own server. Self-hosted n8n Community Edition is free software under the Sustainable Use License (you pay about €5.49/month for a small VPS). n8n Cloud Starter is €20/month billed annually (€24 monthly) for 2,500 executions, and Pro is €50/month annual (€60 monthly) for 10,000 executions. For our 4-action workflow at 10,000 runs, n8n Pro (€50/month annual) undercuts Zapier's $289/month by a wide margin." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://flowwren.github.io/#comparisons" },
+          { "@type": "ListItem", "position": 3, "name": "Make.com vs Zapier for Small Business", "item": "https://flowwren.github.io/articles/make-vs-zapier-small-business.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="../tools/automation-cost-calculator.html">Calculator</a>
+        <a href="../tools/templates.html">Templates</a>
+        <a href="../tools/email-scripts.html">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#comparisons">Comparisons</a><span aria-hidden="true">/</span>
+          <span>Make.com vs Zapier</span>
+        </nav>
+        <div class="article-topline">
+          <span class="cat-chip compare">Comparisons</span>
+          <span class="muted small">Published 27 Dec 2026</span>
+          <span class="muted small">· 12 min read</span>
+        </div>
+        <h1>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</h1>
+        <p class="article-dek">Zapier counts tasks. Make counts credits. n8n counts executions. The words sound interchangeable and the bills are not: on the same 4-action workflow, Make costs about 1/7th of Zapier at 1,000 runs a month and 1/4th at 10,000. Here is the full math — plus where Zapier still wins.</p>
+        <div class="article-meta">
+          <span>By <strong>Flowwren Editorial</strong></span>
+          <span>Pricing verified <strong>27 Dec 2026</strong></span>
+          <span>AI-assisted, editorially reviewed</span>
+        </div>
+        <div class="verify-box" role="note" aria-label="Verification details">
+          <span><b>Pricing checked</b> 27 Dec 2026</span>
+          <span><b>Vendor pages</b> make.com/en/pricing · zapier.com/pricing · zapier.com/pricing/rates · n8n.io/pricing</span>
+          <span><b>Hands-on test</b> Not claimed — pricing math from official pages</span>
+        </div>
+        <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links in this guide may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+      </header>
+
+      <p class="tool-strip" role="note">
+        <strong>Free with this guide</strong>
+        <a href="../tools/automation-cost-calculator.html">Run your own numbers: cost calculator →</a>
+        <span class="strip-sep">·</span>
+        <a href="../tools/templates.html">Free starter templates ↓</a>
+      </p>
+
+      <nav class="toc" aria-label="In this guide">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#verdict">The 5-second answer</a></li>
+          <li><a href="#pricing">Plan prices side by side</a></li>
+          <li><a href="#units">How tasks, credits and executions are counted</a></li>
+          <li><a href="#math">The task math: 1k vs 10k runs</a></li>
+          <li><a href="#traps">6 fee traps to check before you buy</a></li>
+          <li><a href="#n8n">Where n8n changes the answer</a></li>
+          <li><a href="#zapier-wins">When Zapier is still the right pick</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <div class="prose">
+          <div class="summary-card" id="verdict">
+            <h2>The 5-second answer</h2>
+            <ul>
+              <li><span class="pick">Best value</span> <strong>Make.com</strong> — same 4-action workflow: <strong>$12/mo</strong> at 1,000 runs vs Zapier’s <strong>$89/mo</strong>; <strong>$72/mo</strong> at 10,000 runs vs <strong>$289/mo</strong> (all annual billing, list prices).</li>
+              <li><span class="pick">Easiest start</span> <strong>Zapier</strong> — the free plan is small (100 tasks, two-step Zaps only), but Professional unlocks multi-step Zaps from $19.99/mo annual for 750 tasks, with the simplest editor and chat support on higher tiers.</li>
+              <li><span class="pick">Third option</span> <strong>n8n</strong> — one execution per whole workflow run: Cloud Starter €20/mo annual (2,500 runs) and Pro €50/mo annual (10,000 runs); Community Edition self-hosted is free software.</li>
+              <li><span class="pick avoid">Watch</span> triggers cost 1 credit in Make but 0 tasks in Zapier; AI steps cost 1–5 tasks in Zapier; Make Code costs 2 credits per second.</li>
+            </ul>
+          </div>
+
+          <p class="lead">Most “Make vs Zapier” comparisons quote sticker prices and stop. The sticker tells you almost nothing, because the two companies meter different things: Zapier charges for each successful app action (tasks), while Make charges for each module run including the trigger (credits). The only fair comparison is the same workflow at the same volume. So we picked a boring, typical small-business automation and priced it on both platforms — then added n8n, because at high step counts its per-run pricing changes the ranking.</p>
+
+          <h2 id="pricing">Plan prices side by side (checked 27 Dec 2026)</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Make.com and Zapier entry plans, USD list prices before tax, checked 27 Dec 2026. Annual prices are per-month equivalents billed yearly.</caption>
+              <thead>
+                <tr><th>Plan</th><th class="num">Annual billing</th><th class="num">Monthly billing</th><th>Included volume</th><th>Key limits</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Make Free</strong></td><td class="num">$0</td><td class="num">$0</td><td>1,000 credits/mo</td><td>2 active scenarios, 15-min minimum interval, 5-min max run, 5 MB file, 3,500+ apps</td></tr>
+                <tr><td><strong>Make Core</strong> (10,000 credits)</td><td class="num">$12</td><td class="num">$16</td><td>10,000 credits/mo</td><td>Unlimited active scenarios, scheduling to the minute, 40-min run, Make API</td></tr>
+                <tr><td><strong>Make Pro</strong> (10,000 credits)</td><td class="num">$21</td><td class="num">$28</td><td>10,000 credits/mo</td><td>Core + priority execution, custom variables, full-text log search</td></tr>
+                <tr><td><strong>Make Teams</strong> (10,000 credits)</td><td class="num">$38</td><td class="num">$51</td><td>10,000 credits/mo</td><td>Pro + teams and team roles</td></tr>
+                <tr><td><strong>Zapier Free</strong></td><td class="num">$0</td><td class="num">$0</td><td>100 tasks/mo</td><td>Two-step Zaps only (1 action), 15-min polling, 1 seat</td></tr>
+                <tr><td><strong>Zapier Professional</strong> (750 tasks)</td><td class="num">$19.99</td><td class="num">$29.99</td><td>750 tasks/mo</td><td>Multi-step Zaps, premium apps, webhooks, 2-min polling, 1 seat</td></tr>
+                <tr><td><strong>Zapier Team</strong> (2,000 tasks)</td><td class="num">$69</td><td class="num">$103.50</td><td>2,000 tasks/mo</td><td>Up to 25 users, shared Zaps, SAML SSO, 1-min polling, priority support</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Sources: <a href="https://www.make.com/en/pricing" data-aff="make" rel="noopener" target="_blank">make.com/en/pricing</a> and <a href="https://zapier.com/pricing" data-aff="zapier" rel="noopener" target="_blank">zapier.com/pricing</a> (checked 27 Dec 2026). Prices differ by country/currency at checkout. Extra credits on Make cost 25% more than your plan rate and expire with your billing cycle.</p>
+
+          <h3>The task/credit slider above the entry tier</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Higher volume tiers, per month, annual billing (monthly billing in parentheses). Zapier tiers from zapier.com/pricing; Make slider steps as listed on Make’s pricing page in Dec 2026.</caption>
+              <thead>
+                <tr><th>Zapier tasks/mo</th><th class="num">Professional</th><th class="num">Team</th><th>Make credits/mo</th><th class="num">Core</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>750</td><td class="num">$19.99 ($29.99)</td><td class="num">—</td><td>10,000</td><td class="num">$12 ($16)</td></tr>
+                <tr><td>2,000</td><td class="num">$49 ($73.50)</td><td class="num">$69 ($103.50)</td><td>20,000</td><td class="num">$21 ($28)</td></tr>
+                <tr><td>5,000</td><td class="num">$89 ($133.50)</td><td class="num">$119 ($178.50)</td><td>40,000</td><td class="num">$38 ($51)</td></tr>
+                <tr><td>10,000</td><td class="num">$129 ($193.50)</td><td class="num">$169 ($253.50)</td><td>80,000</td><td class="num">$72 ($97)</td></tr>
+                <tr><td>50,000</td><td class="num">$289 ($433.50)</td><td class="num">$399 ($598.50)</td><td>150,000</td><td class="num">$129 ($175)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Zapier also sells 1,500-task and 20,000/100,000-task tiers. Make’s credit slider has stops between these rows — always confirm the exact amount at checkout before budgeting.</p>
+
+          <h2 id="units">How tasks, credits and executions are counted</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Counting rules from each vendor’s official pricing/rate pages, checked 27 Dec 2026.</caption>
+              <thead>
+                <tr><th>Event in a workflow</th><th>Zapier</th><th>Make.com</th><th>n8n Cloud</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Trigger fires (new email, new row, schedule)</td><td><strong>0 tasks</strong></td><td><strong>1 credit</strong> per run or check (even if nothing new)</td><td>Part of the 1 execution</td></tr>
+                <tr><td>Action in an app (create contact, send email, add row)</td><td><strong>1 task</strong> per successful action</td><td><strong>1 credit</strong> per module action</td><td>Part of the 1 execution</td></tr>
+                <tr><td>Filter / router / formatter / delay</td><td><strong>0 tasks</strong></td><td><strong>0 credits</strong> (routers, filters, error directives)</td><td>Part of the 1 execution</td></tr>
+                <tr><td>Custom code step</td><td>1 task per Code step</td><td>2 credits per second (Make Code)</td><td>Part of the 1 execution</td></tr>
+                <tr><td>AI step</td><td>1 task (standard) · 3 (advanced) · 5 (premium) per AI step</td><td>Most modules 1 credit; Make AI Provider features may use more</td><td>Part of the 1 execution (model cost separate)</td></tr>
+                <tr><td>Whole workflow run</td><td>Sum of actions = tasks</td><td>Sum of module actions = credits</td><td><strong>1 execution</strong>, however many steps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Sources: Zapier task usage rates (<a href="https://zapier.com/pricing/rates" rel="noopener" target="_blank">zapier.com/pricing/rates</a>); Make pricing FAQ (<a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a>) and Make Help operations guide; n8n docs “Understand executions”.</p>
+
+          <h2 id="math">The task math: 1,000 vs 10,000 runs a month</h2>
+          <p><strong>The workflow:</strong> a new form submission or lead arrives → create a CRM contact → add a row to Google Sheets → send a Gmail message → post to Slack. That is <strong>4 app actions</strong> after the trigger. It is the shape of a typical small-business lead or order flow.</p>
+
+          <ul>
+            <li><strong>Zapier:</strong> trigger is free; 4 actions = <strong>4 tasks per run</strong> (a Filter step would still be 0 tasks).</li>
+            <li><strong>Make:</strong> Google Forms/Webhook trigger (1) + CRM (1) + Sheets (1) + Gmail (1) + Slack (1) = <strong>5 credits per run</strong>.</li>
+            <li><strong>n8n:</strong> the whole run is <strong>1 execution</strong>.</li>
+          </ul>
+
+          <ol class="flow" aria-label="Example 4-action lead workflow">
+            <li><div class="flow-body"><strong>Trigger — new form submission / new lead</strong><span>Zapier: 0 tasks · Make: 1 credit · n8n: part of 1 execution.</span></div><span class="flow-tag trigger">Trigger</span></li>
+            <li><div class="flow-body"><strong>Create CRM contact</strong><span>Zapier 1 task · Make 1 credit.</span></div><span class="flow-tag action">Action 1</span></li>
+            <li><div class="flow-body"><strong>Add a row to Google Sheets</strong><span>Zapier 1 task · Make 1 credit.</span></div><span class="flow-tag action">Action 2</span></li>
+            <li><div class="flow-body"><strong>Send a Gmail message</strong><span>Zapier 1 task · Make 1 credit.</span></div><span class="flow-tag action">Action 3</span></li>
+            <li><div class="flow-body"><strong>Post to Slack</strong><span>Zapier 1 task · Make 1 credit.</span></div><span class="flow-tag action">Action 4</span></li>
+          </ol>
+
+          <div class="table-wrap">
+            <table>
+              <caption>The same workflow at two volumes. Annual billing prices in USD (n8n in EUR); tax excluded. Calculations are ours.</caption>
+              <thead>
+                <tr><th>Volume</th><th>Zapier Professional</th><th>Make Core</th><th>n8n Cloud</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1,000 runs/mo</strong></td>
+                  <td><strong>4,000 tasks</strong> → 5,000-task tier<br><strong>$89/mo</strong> annual ($133.50 monthly)</td>
+                  <td><strong>5,000 credits</strong> → 10,000-credit tier<br><strong>$12/mo</strong> annual ($16 monthly)</td>
+                  <td><strong>1,000 executions</strong> → Starter<br><strong>€20/mo</strong> annual (€24 monthly)</td>
+                </tr>
+                <tr>
+                  <td><strong>10,000 runs/mo</strong></td>
+                  <td><strong>40,000 tasks</strong> → 50,000-task tier<br><strong>$289/mo</strong> annual ($433.50 monthly)</td>
+                  <td><strong>50,000 credits</strong> → next listed step 80,000 credits<br><strong>$72/mo</strong> annual ($97 monthly)</td>
+                  <td><strong>10,000 executions</strong> → Pro<br><strong>€50/mo</strong> annual (€60 monthly)</td>
+                </tr>
+                <tr>
+                  <td><strong>Difference</strong></td>
+                  <td>Baseline</td>
+                  <td><strong>86% less</strong> at 1k · <strong>75% less</strong> at 10k</td>
+                  <td>≈ 78% less than Zapier at 1k · ≈ 83% less at 10k (EUR vs USD, not converted)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tbl-note">Zapier Professional 5,000-task tier: $89/mo annual ($1,068/yr), $133.50 monthly. 50,000-task tier: $289/mo annual ($3,468/yr), $433.50 monthly. Make Core 10,000 credits: $12/mo annual ($144/yr), $16 monthly. At 50,000 credits, Make’s next listed slider step is 80,000 credits at $72/mo annual ($97 monthly); a 40,000-credit tier at $38/mo covers 8,000 runs. n8n Cloud Starter: €20/mo annual (€240/yr), €24 monthly; Pro: €50/mo annual (€600/yr), €60 monthly. Sources as listed at the end.</p>
+
+          <div class="stat-grid">
+            <div class="stat accent">
+              <div class="stat-label">1,000 runs/mo · 4 actions</div>
+              <div class="stat-value">$89 vs $12</div>
+              <p class="stat-detail">Zapier Professional vs Make Core (annual billing). Make is 86% cheaper.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">10,000 runs/mo · 4 actions</div>
+              <div class="stat-value">$289 vs $72</div>
+              <p class="stat-detail">Zapier Professional vs Make Core 80k-credit tier (annual). Make is 75% cheaper.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Cost per 1,000 actions</div>
+              <div class="stat-value">$12.90 vs $1.20</div>
+              <p class="stat-detail">Zapier at the 10k-task tier vs Make at the 10k-credit tier. Make also counts the trigger.</p>
+            </div>
+          </div>
+
+          <div class="callout verdict">
+            <span class="callout-label">Why the gap is so large</span>
+            <p>At the 10,000-unit tier, Zapier Professional costs <strong>$129 for 10,000 tasks = $12.90 per 1,000 actions</strong>. Make Core costs <strong>$12 for 10,000 credits = $1.20 per 1,000 module actions</strong>. Make charges more units per run (the trigger counts) but each unit is roughly a tenth of the price. Even a 10-module Make scenario beats the equivalent Zapier Zap at these volumes.</p>
+          </div>
+
+          <h2 id="traps">6 fee traps to check before you buy</h2>
+          <ol class="steps">
+            <li>
+              <h3>Your workflow’s step count, not the plan name</h3>
+              <p>A long Zapier Zap (10 actions) uses 9 tasks per run; the same Make scenario (10 modules) uses 10 credits. Use the unit counts above to translate your own workflow before comparing tiers. A <a href="automate-client-onboarding-make.html">9-module Make onboarding scenario</a>, for example, bills 8 credits per run because the Router is free.</p>
+            </li>
+            <li>
+              <h3>AI steps can cost 3–5 units</h3>
+              <p>Zapier’s AI by Zapier charges 1 task for standard models, 3 for advanced and 5 for premium <em>per AI step and per tool call</em>. Make says most actions consume 1 credit but some Make AI Provider features use more. If your flow is AI-heavy, model your usage with these multipliers.</p>
+            </li>
+            <li>
+              <h3>Polling frequency is a plan feature</h3>
+              <p>Zapier: 15-min polling on Free, 2-min on Professional, 1-min on Team. Make: 15-min minimum interval on Free, scheduling down to the minute on Core and above. A “new row → email” flow that needs to feel instant costs more on both.</p>
+            </li>
+            <li>
+              <h3>The free plans are not the same shape</h3>
+              <p>Zapier Free is 100 tasks but only two-step Zaps (trigger + one action) — our 4-action workflow <em>cannot</em> run on it. Make Free is 1,000 credits (about 200 runs of this workflow) but capped at 2 active scenarios with a 15-minute interval. For a single simple flow, Make Free lasts longer; for trying out many small Zaps, Zapier’s editor is friendlier.</p>
+            </li>
+            <li>
+              <h3>Overage rules</h3>
+              <p>Make: scenarios stop at the credit limit until you add credits; extra credits cost 25% more than your plan rate and expire with your billing cycle or annual term (Core annual extra credits expire at each monthly reset). Zapier: paid plans offer pay-per-task billing beyond the included tasks (Enterprise has annual task limits); the per-task rate depends on your plan, so check it in your account before relying on overage.</p>
+            </li>
+            <li>
+              <h3>Annual vs monthly</h3>
+              <p>The headline prices are annual. Paying monthly raises Zapier Professional by 50% at every tier ($89 → $133.50; $289 → $433.50) and Make Core by 33% ($12 → $16; $72 → $97). If you may cancel in three months, compare the monthly column instead.</p>
+            </li>
+          </ol>
+
+          <h2 id="n8n">Where n8n changes the answer</h2>
+          <p>n8n bills <strong>one execution per workflow run</strong> regardless of how many nodes run inside it. For our 4-action flow that barely matters — Make is still cheaper at 1,000 runs ($12 vs €20). It matters when a workflow has 15–30 steps, loops over rows, or merges several branches: Zapier and Make bills scale with steps, n8n’s do not.</p>
+          <ul>
+            <li><strong>n8n Cloud Starter:</strong> €20/mo billed annually (€24 monthly) for 2,500 executions; Pro €50/mo annual (€60 monthly) for 10,000 executions. At 10,000 runs of a multi-step workflow, Pro (€50) is far below Zapier Professional’s $289.</li>
+            <li><strong>n8n Community Edition (self-hosted):</strong> €0 software under the Sustainable Use License (free for internal business use); you pay for the server (a 2 vCPU / 4 GB VPS such as Hetzner CX23 was €5.49/mo net in Nov 2026) and for your upkeep time. See <a href="free-zapier-alternative-self-hosted.html">our self-hosted alternatives breakdown</a> for license limits.</li>
+          </ul>
+
+          <div class="callout note">
+            <span class="callout-label">Our overall pick by situation</span>
+            <ul>
+              <li><strong>Cost-sensitive small business, 1–10 workflows:</strong> start on Make Free; upgrade to <strong>Make Core $12/mo annual</strong> when you hit 2 scenarios or need minute-level scheduling.</li>
+              <li><strong>Non-technical team that wants the simplest builder and phone/chat help:</strong> <strong>Zapier Professional</strong> ($19.99/mo annual for 750 tasks) is worth the premium — just watch the task meter.</li>
+              <li><strong>Step-heavy or loop-heavy workflows, or data must stay on your server:</strong> <strong>n8n</strong> (Cloud Pro €50/mo annual, or self-hosted Community Edition).</li>
+            </ul>
+          </div>
+
+          <h2 id="zapier-wins">When Zapier is still the right pick</h2>
+          <ul>
+            <li><strong>You want the shortest learning curve.</strong> Zapier’s editor is the most guided, with AI Copilot and troubleshooting help in the editor; Make’s canvas rewards 30 minutes of learning.</li>
+            <li><strong>Your volume is tiny and simple.</strong> Under 100 tasks/month with single-action Zaps, Zapier Free is genuinely free — though Make Free may still fit more runs if you stay within 2 scenarios.</li>
+            <li><strong>You need a specific premium app connector or live chat support.</strong> Professional includes unlimited premium apps and live chat from the 2,000-task tier; Make reserves enterprise-grade apps for its Enterprise plan (Make Free/Core include 3,500+ standard apps).</li>
+            <li><strong>You need 1-minute polling without running anything yourself.</strong> That is Zapier Team ($69/mo annual, 2,000 tasks); Make Core also schedules to the minute, so compare with your step count.</li>
+            <li><strong>You already have Zaps working.</strong> Migration time has a cost; switching from Zapier to Make for a $77/month saving is worth it at 1,000 runs, but not if you run 200 tasks a month on Zapier Free.</li>
+          </ul>
+
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>Which is cheaper for a small business, Make.com or Zapier?</summary>
+            <div class="faq-body"><p>Make.com is cheaper at almost every paid volume we modeled. On the same 4-action workflow, 1,000 runs a month costs $89/month on Zapier Professional (5,000-task tier, annual billing) versus $12/month on Make Core (10,000-credit tier, annual billing). At 10,000 runs a month, Zapier is $289/month versus Make at $72/month for the 80,000-credit tier. Monthly billing is 50% higher on Zapier and 33% higher on Make.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is Make.com’s free plan better than Zapier’s free plan?</summary>
+            <div class="faq-body"><p>It depends on shape. Make Free includes 1,000 credits/month (about 200 runs of a 5-module workflow) but only 2 active scenarios and a 15-minute minimum interval. Zapier Free includes 100 tasks/month (about 25 runs of a 4-action workflow) and two-step Zaps only — a trigger plus one action — so any multi-step workflow needs a paid plan. Make Free goes further if two scenarios are enough; Zapier Free is simpler but very small.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How do Zapier tasks and Make credits differ?</summary>
+            <div class="faq-body"><p>A Zapier task is counted for each successful action in an app; triggers and built-in tools like Filter, Paths and Formatter count 0 tasks, and AI steps count 1 to 5 tasks each. A Make credit is counted for each module action, including the trigger, which costs 1 credit per run or check even when nothing new is found; routers, filters and error-handler directives are free, and the Make Code app costs 2 credits per second. n8n Cloud charges one execution per whole workflow run regardless of steps.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What happens if I exceed my Zapier or Make plan limits?</summary>
+            <div class="faq-body"><p>On Make, scenarios stop once you reach your credit limit until you add credits or upgrade; extra credits cost 25% more than your plan rate and expire with your billing cycle. On Zapier, paid plans offer pay-per-task billing beyond the included tasks (Enterprise has annual task limits); check the rate shown on your plan before relying on it.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Should I add n8n to the Make vs Zapier comparison?</summary>
+            <div class="faq-body"><p>Yes, if your workflows have many steps or loops, or you want data on your own server. Self-hosted n8n Community Edition is free software under the Sustainable Use License (you pay about €5.49/month for a small VPS). n8n Cloud Starter is €20/month billed annually (€24 monthly) for 2,500 executions, and Pro is €50/month annual (€60 monthly) for 10,000 executions. For our 4-action workflow at 10,000 runs, n8n Pro (€50/month annual) undercuts Zapier’s $289/month by a wide margin.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources (all checked 27 December 2026)</h2>
+            <ol>
+              <li>Make.com pricing — plans, credits, Free/Core/Pro/Teams limits, credit definition — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a></li>
+              <li>Make Help — operations/credits reference — <a href="https://help.make.com/operations" rel="noopener" target="_blank">help.make.com/operations</a> · Extra credits (25% additional cost, validity) — <a href="https://help.make.com/extra-credits" rel="noopener" target="_blank">help.make.com/extra-credits</a></li>
+              <li>Zapier pricing — Free/Professional/Team plans, task tiers, polling intervals — <a href="https://zapier.com/pricing" rel="noopener" target="_blank">zapier.com/pricing</a></li>
+              <li>Zapier task usage rates — app actions 1 task; triggers &amp; built-in tools 0 tasks; AI steps 1/3/5 tasks — <a href="https://zapier.com/pricing/rates" rel="noopener" target="_blank">zapier.com/pricing/rates</a></li>
+              <li>n8n pricing — Cloud Starter €20/€24, Pro €50/€60, 2,500/10,000 executions — <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a></li>
+              <li>n8n Community license (Sustainable Use License) — <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io/n8n-community-license</a></li>
+              <li>Hetzner Cloud price list (CX23 €5.49/mo net, Nov 2026) — <a href="https://cloudtally.eu/hetzner-cloud-prices" rel="noopener" target="_blank">cloudtally.eu/hetzner-cloud-prices</a> (third-party tracker)</li>
+            </ol>
+            <p class="src-note">Method: desk research against official pricing pages and rate cards. Volume examples and percentages are our arithmetic on list prices, excluding tax; USD and EUR are not converted. Higher-tier slider prices and overage rules can change — confirm at checkout.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>AI-assisted draft reviewed against official pricing pages and rate cards. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="automate-client-onboarding-make.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</strong>
+            <span>12 min · 8 credits per client on the free plan</span>
+          </a>
+          <a class="related-card" href="automate-invoice-reminders-n8n.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</strong>
+            <span>11 min · 4-stage ladder + starter JSON</span>
+          </a>
+          <a class="related-card" href="free-zapier-alternative-self-hosted.html">
+            <span class="cat-chip alternatives">Alternatives</span>
+            <strong>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</strong>
+            <span>14 min · Licenses, limits and hidden costs</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tool-cta-card" aria-labelledby="tool-cta-title">
+        <div>
+          <p class="kicker">Free Flowwren tools</p>
+          <h2 id="tool-cta-title">Run the same math for your volume</h2>
+          <p>The calculator recomputes these numbers at your monthly runs and actions — then download a starter workflow or paste your emails.</p>
+        </div>
+        <div class="tool-cta-links">
+          <a class="btn primary" href="../tools/automation-cost-calculator.html">Cost calculator →</a>
+          <a class="btn" href="../tools/templates.html">Free templates ↓</a>
+          <a class="btn" href="../tools/email-scripts.html">Email workbench →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="../tools/automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="../tools/templates.html">Free templates</a></li>
+            <li><a href="../tools/email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

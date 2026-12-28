@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Automation Templates: n8n Workflows &amp; Make Checklist — Flowwren</title>
+  <meta name="description" content="Three free automation templates with no sign-up: two n8n starter workflows (invoice reminders; lead capture to Google Sheets, Slack and Gmail) as downloadable JSON, plus a Make.com client onboarding checklist with Router settings and a 12-email sequence. Syntax-validated, honestly labelled, checked 27 Dec 2026.">
+  <link rel="canonical" href="https://flowwren.github.io/tools/templates.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="../feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="Free Automation Templates: n8n Workflows &amp; Make Checklist">
+  <meta property="og:description" content="Two downloadable n8n starter workflows and a Make.com onboarding checklist — free, no sign-up, honestly labelled.">
+  <meta property="og:url" content="https://flowwren.github.io/tools/templates.html">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Automation Templates: n8n Workflows &amp; Make Checklist">
+  <meta name="twitter:description" content="3 free automation templates: 2 n8n JSON workflows + a Make.com onboarding checklist.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="../config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://flowwren.github.io/tools/templates.html#page",
+        "name": "Free Automation Templates — n8n Workflows & Make.com Checklist",
+        "url": "https://flowwren.github.io/tools/templates.html",
+        "description": "Three free, honestly labelled automation templates: an n8n invoice reminder ladder (7 nodes), an n8n lead capture workflow (6 nodes), and a Make.com client onboarding checklist.",
+        "dateModified": "2026-12-27",
+        "isPartOf": { "@type": "WebSite", "name": "Flowwren", "url": "https://flowwren.github.io/" },
+        "mainEntity": { "@id": "https://flowwren.github.io/tools/templates.html#list" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://flowwren.github.io/tools/templates.html#list",
+        "name": "Free Flowwren templates",
+        "numberOfItems": 3,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "n8n Invoice Reminder Ladder (7-node starter workflow JSON)",
+              "url": "https://flowwren.github.io/tools/templates.html#tpl-invoice",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "n8n (Cloud or self-hosted)",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "n8n Lead Capture to Google Sheets, Slack and Gmail (6-node starter workflow JSON)",
+              "url": "https://flowwren.github.io/tools/templates.html#tpl-lead",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "n8n (Cloud or self-hosted)",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "DigitalDocument",
+              "name": "Make.com Client Onboarding — Build Checklist (8 credits per client, Markdown)",
+              "url": "https://flowwren.github.io/tools/templates.html#tpl-onboarding",
+              "encodingFormat": "text/markdown",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://flowwren.github.io/tools/templates.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are Flowwren templates really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every template downloads directly from this page with no sign-up, no email address and no account. As of 27 December 2026 Flowwren has no active affiliate links; when an affiliate program approves the site, those links are marked Affiliate and cost you nothing extra." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the n8n templates work on both Cloud and self-hosted n8n?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Both JSON files are standard n8n workflow exports built from n8n's documented node parameters (Webhook, Schedule Trigger, Code, Google Sheets, Gmail, Slack, IF and Respond to Webhook). They import through Workflows, Add workflow, Import from File. They use n8n's native integration nodes, so they run on n8n Cloud and on self-hosted Community Edition alike — you connect your own credentials after import." }
+          },
+          {
+            "@type": "Question",
+            "name": "Were these templates tested against a live account before publication?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No — and we say so on every template. The JSON files are syntax-validated: they parse, node IDs are unique, and every connection points to an existing node name. They were built from n8n's documented node parameters and Make's documented modules but were not executed against a live Google, Slack, Gmail or Make account before publication. Open each node once after import and run the workflow on test data before switching it on." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the Make.com onboarding template a Markdown checklist instead of a Blueprint JSON?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Make Blueprints are version-specific JSON exports. A hand-written Blueprint copied from text tends to import with broken module IDs and unmapped fields, so we did not ship a file that looks importable but is not. The checklist lists every module, its settings, Router filter values, the sheet schema and the 12-email sequence so you can build the scenario in Make in about 45 to 60 minutes." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://flowwren.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://flowwren.github.io/#tools" },
+          { "@type": "ListItem", "position": 3, "name": "Free Automation Templates", "item": "https://flowwren.github.io/tools/templates.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="../disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#workflows">Workflows</a>
+        <a href="../index.html#comparisons">Comparisons</a>
+        <a href="../index.html#alternatives">Alternatives</a>
+        <a href="automation-cost-calculator.html">Calculator</a>
+        <a href="templates.html" aria-current="page">Templates</a>
+        <a href="email-scripts.html">Workbench</a>
+        <a href="../about.html">About</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html#tools">Tools</a><span aria-hidden="true">/</span>
+          <span>Free templates</span>
+        </nav>
+        <p class="kicker">Free templates · Checked 27 Dec 2026</p>
+        <h1>Free automation templates</h1>
+        <p>Three ready-to-build starters — two downloadable n8n workflow JSON files and a Make.com onboarding checklist — that match our guides module for module. No sign-up, no email gate, and every limitation written on the card.</p>
+      </header>
+
+      <div class="verify-box" role="note" aria-label="Verification details">
+        <span><b>Pricing checked</b> 27 Dec 2026</span>
+        <span><b>Vendor pages</b> n8n.io/pricing · docs.n8n.io · make.com/en/pricing · kit.com/pricing</span>
+        <span><b>Template status</b> JSON syntax-validated — not run against a live account before publication</span>
+      </div>
+      <p class="aff-disclosure-inline"><strong>Disclosure:</strong> Some links on this page may be affiliate links, marked “Affiliate” when active. As of 27 Dec 2026 Flowwren has no active affiliate links and earns nothing from clicks. <a href="../disclosure.html">How we’re funded →</a></p>
+
+      <section aria-labelledby="tpl-heading">
+        <div class="section-head" style="margin-top:28px">
+          <div>
+            <p class="kicker">The library · 3 templates</p>
+            <h2 id="tpl-heading">Pick the starter that matches your bottleneck</h2>
+            <p>Download the file, import it in the tool, connect your accounts, run it once on test data. Each card says exactly what was verified and what was not.</p>
+          </div>
+        </div>
+
+        <div class="tpl-grid">
+          <!-- 1. n8n invoice reminders -->
+          <article class="tpl-card" id="tpl-invoice" aria-labelledby="tpl-invoice-title">
+            <div class="tpl-meta">
+              <span class="cat-chip workflows">n8n · 7 nodes</span>
+              <span class="tpl-tag">JSON</span>
+              <span class="tpl-tag">Google Sheets</span>
+              <span class="tpl-tag">Gmail</span>
+              <span class="tpl-tag">Slack (optional)</span>
+            </div>
+            <h2 id="tpl-invoice-title">n8n Invoice Reminder Ladder — 7-node starter workflow</h2>
+            <p>One daily run reads your <code>Invoices</code> sheet, works out which clients are due a nudge (due day, +3, +7, +14 days), sends the right email through Gmail and writes the new stage back. An optional Slack alert fires at 7+ days overdue. One execution covers every invoice due that day.</p>
+            <ul>
+              <li><strong>Nodes:</strong> Schedule Trigger → Google Sheets (read) → Code (Plan reminders) → Gmail → Google Sheets (update stage) → IF → Slack</li>
+              <li><strong>What you edit after import:</strong> pick your spreadsheet, sheet, Gmail/Slack credentials from the dropdowns. Placeholders <code>YOUR_SPREADSHEET_ID</code> and <code>YOUR_SLACK_CHANNEL_ID</code> are replaced by your selections.</li>
+              <li><strong>Cost:</strong> €0 software on self-hosted n8n Community Edition + a ~€5.49/mo VPS, or n8n Cloud Starter €20/mo annual. Check your own volume in the <a href="automation-cost-calculator.html">cost calculator</a>.</li>
+            </ul>
+            <div class="tpl-actions">
+              <a class="btn primary" href="../assets/templates/n8n-invoice-reminders.json" download="n8n-invoice-reminders.json">Download n8n-invoice-reminders.json ↓</a>
+              <a class="btn" href="email-scripts.html#invoice-reminders">Paste-ready emails →</a>
+              <a class="btn" href="../articles/automate-invoice-reminders-n8n.html">Read the guide →</a>
+            </div>
+            <p class="tpl-honesty"><strong>Honest status:</strong> JSON is syntax-validated (parses, node IDs unique, every connection points to an existing node) and built from n8n’s documented node parameters. It was <strong>not</strong> run against a live Google or Slack account before publication — open every node once after import and test with your own email address in <code>client_email</code> before activating.</p>
+            <details class="template">
+              <summary>Preview the workflow structure</summary>
+              <div class="template-body">
+                <div class="code-block">
+                  <div class="code-head"><span>n8n-invoice-reminders.json — abridged preview</span><button class="copy-btn" type="button">Copy</button></div>
+                  <pre><code>{
+  "name": "Invoice Reminder Ladder (Sheets + Gmail)",
+  "nodes": [
+    { "name": "Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1.2 },
+    { "name": "Read Invoices", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5 },
+    { "name": "Plan reminders", "type": "n8n-nodes-base.code", "typeVersion": 2 },
+    { "name": "Send Reminder Email", "type": "n8n-nodes-base.gmail", "typeVersion": 2.1 },
+    { "name": "Update Reminder Stage", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5 },
+    { "name": "Escalate?", "type": "n8n-nodes-base.if", "typeVersion": 1 },
+    { "name": "Slack Alert", "type": "n8n-nodes-base.slack", "typeVersion": 2.2 }
+  ],
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
+// Abridged preview — download the file above for the complete, importable JSON.</code></pre>
+                </div>
+                <p class="small muted">Sheet tab: <code>Invoices</code>. Columns: invoice_id, client_name, client_email, invoice_no, amount, currency, issue_date, due_date, status, reminder_stage, last_reminder_date, payment_link, sender_name.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 2. n8n lead capture -->
+          <article class="tpl-card" id="tpl-lead" aria-labelledby="tpl-lead-title">
+            <div class="tpl-meta">
+              <span class="cat-chip workflows">n8n · 6 nodes</span>
+              <span class="tpl-tag">JSON</span>
+              <span class="tpl-tag">Webhook</span>
+              <span class="tpl-tag">Google Sheets</span>
+              <span class="tpl-tag">Slack</span>
+              <span class="tpl-tag">Gmail</span>
+            </div>
+            <h2 id="tpl-lead-title">n8n Lead Capture → Google Sheets → Slack + Auto-Reply</h2>
+            <p>The simplest lead form backend: a POST webhook receives a lead, a Code node trims and validates it (email format, optional honeypot field for bots), the clean row is appended to Google Sheets, the team gets a Slack alert, the lead gets a polite auto-reply, and the webhook returns a JSON response.</p>
+            <ul>
+              <li><strong>Nodes:</strong> Webhook <code>POST /lead-capture</code> → Validate Lead (Code) → Append to Sheets → Notify Slack → Send Auto-Reply (Gmail) → Respond to Webhook</li>
+              <li><strong>What you edit after import:</strong> <code>YOUR_SPREADSHEET_ID</code> (sheet tab <code>Leads</code>), <code>YOUR_SLACK_CHANNEL_ID</code>, the webhook path if you want a different one, and the Gmail/Slack/Sheets credentials.</li>
+              <li><strong>Sample body to test:</strong> <code>{ "name": "Jordan Lee", "email": "jordan@acme.example", "company": "Acme Studio", "message": "Interested in a quote", "source": "contact-form" }</code></li>
+            </ul>
+            <div class="tpl-actions">
+              <a class="btn primary" href="../assets/templates/n8n-lead-capture-to-sheets.json" download="n8n-lead-capture-to-sheets.json">Download n8n-lead-capture-to-sheets.json ↓</a>
+              <a class="btn" href="email-scripts.html#onboarding">Onboarding emails →</a>
+              <a class="btn" href="automation-cost-calculator.html">Price your volume →</a>
+            </div>
+            <p class="tpl-honesty"><strong>Honest status:</strong> JSON is syntax-validated (parses, 6 unique node IDs, every connection points to an existing node). <strong>Not</strong> run against live Google, Slack or Gmail accounts before publication. The Webhook uses “Respond to Webhook” mode: invalid submissions are dropped by Validate Lead and never reach the response node, so no JSON answer is sent for those — set the Webhook’s Respond mode to “Immediately” if you would rather always answer the caller.</p>
+            <details class="template">
+              <summary>Preview the workflow structure</summary>
+              <div class="template-body">
+                <div class="code-block">
+                  <div class="code-head"><span>n8n-lead-capture-to-sheets.json — abridged preview</span><button class="copy-btn" type="button">Copy</button></div>
+                  <pre><code>{
+  "name": "Lead Capture -> Google Sheets -> Slack + Auto-Reply",
+  "nodes": [
+    { "name": "Webhook - New Lead", "type": "n8n-nodes-base.webhook", "typeVersion": 2 },
+    { "name": "Validate Lead", "type": "n8n-nodes-base.code", "typeVersion": 2 },
+    { "name": "Append to Sheets", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5 },
+    { "name": "Notify Slack", "type": "n8n-nodes-base.slack", "typeVersion": 2.2 },
+    { "name": "Send Auto-Reply", "type": "n8n-nodes-base.gmail", "typeVersion": 2.1 },
+    { "name": "Respond to Webhook", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1 }
+  ],
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
+// Abridged preview — download the file above for the complete, importable JSON.</code></pre>
+                </div>
+                <p class="small muted">Sheet tab: <code>Leads</code>. Columns: received_at, name, email, company, message, source. The Validate Lead node drops items with a missing name, an invalid email or a filled <code>honeypot</code> field.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 3. Make onboarding checklist -->
+          <article class="tpl-card" id="tpl-onboarding" aria-labelledby="tpl-onboarding-title">
+            <div class="tpl-meta">
+              <span class="cat-chip compare">Make.com · 9 steps</span>
+              <span class="tpl-tag">Markdown</span>
+              <span class="tpl-tag">8 credits / client</span>
+              <span class="tpl-tag">12-email sequence</span>
+            </div>
+            <h2 id="tpl-onboarding-title">Make.com Client Onboarding — Build Checklist (8 credits per client)</h2>
+            <p><strong>Why a checklist and not a Blueprint JSON?</strong> Make Blueprints are version-specific JSON exports, and a hand-written Blueprint copied from text tends to import with broken module IDs. Instead, this checklist gives you every module, its exact settings, Router and filter values, the <code>Clients</code> sheet schema, copy-paste Gmail/Slack text, the 12-email sequence table and the credit math — enough to build the scenario in 45–60 minutes.</p>
+            <ul>
+              <li><strong>What’s inside:</strong> the 9-step canvas (8 billable credits), Router filters for Full Service vs Lite, intake form fields, tracker sheet columns, the 12-email onboarding sequence, plan prices and the Kit Free catch.</li>
+              <li><strong>What it costs to run:</strong> Make Free fits 10–125 clients a month (8 credits each, 2 active scenarios); Make Core is $12/mo billed annually for 10,000 credits.</li>
+              <li><strong>Sequence note:</strong> Kit Free cannot send automations — sequences start on Kit Creator ($33/mo annual for 1,000 subscribers).</li>
+            </ul>
+            <div class="tpl-actions">
+              <a class="btn primary" href="../assets/templates/make-client-onboarding-checklist.md" download="make-client-onboarding-checklist.md">Download make-client-onboarding-checklist.md ↓</a>
+              <a class="btn" href="email-scripts.html#onboarding">Paste-ready emails →</a>
+              <a class="btn" href="../articles/automate-client-onboarding-make.html">Read the guide →</a>
+            </div>
+            <p class="tpl-honesty"><strong>Honest status:</strong> desk research against Make’s documented modules and pricing page, checked 27 Dec 2026. It was not built in a paid Make account before publication — use “Run once” with sample form data and check each module’s output before switching the scenario on.</p>
+            <details class="template">
+              <summary>Preview the checklist (first lines)</summary>
+              <div class="template-body">
+                <div class="code-block">
+                  <div class="code-head"><span>make-client-onboarding-checklist.md — preview</span><button class="copy-btn" type="button">Copy</button></div>
+                  <pre><code># Make.com Client Onboarding — Build Checklist (8 credits per client)
+
+## 2. The 9-step canvas (8 billable credits per Full-Service client)
+
+| # | Module (Make app → action) | What to set | Credits |
+|---|----------------------------|-------------|---------|
+| 1 | Google Forms → Watch Responses | Pick your intake form and response sheet | 1 |
+| 2 | Google Sheets → Add a Row | Tab `Clients`; status = Onboarding | 1 |
+| 3 | Router | Route 1: plan = Full Service · Route 2: plan = Lite | 0 |
+| 4 | Google Drive → Create a Folder | `{{company}} — {{first_name}} {{last_name}}` | 1 |
+| 5 | Google Drive → Share a File/Folder | Share with `{{email}}` (viewer) | 1 |
+| 6 | Gmail → Send an Email | Welcome + folder link + booking link | 1 |
+| 7 | Slack → Create a Message | #new-clients: name, company, plan, goals | 1 |
+| 8 | Kit → Add Subscriber | Email + tag `client` (optional) | 1 |
+| 9 | Google Calendar → Create an Event | 30-min kickoff at T+2 days | 1 |
+
+// Preview only — download the .md file for the full checklist, Router values
+// and the 12-email sequence table.</code></pre>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <div class="prose">
+          <h2 id="how-checked">How these templates were checked</h2>
+          <ol class="steps">
+            <li>
+              <h3>Built from vendor documentation</h3>
+              <p>Each node name, type and typeVersion follows n8n’s documented built-in nodes (Schedule Trigger, Webhook, Code v2, Google Sheets v4.5, Gmail v2.1, Slack v2.2, IF, Respond to Webhook). The Make checklist uses Make’s documented modules and credit rules.</p>
+            </li>
+            <li>
+              <h3>Syntax and structure validated</h3>
+              <p>Both JSON files parse cleanly, node IDs are unique, every connection points to an existing node name, and both files ship inactive (<code>"active": false</code>) with placeholder IDs.</p>
+            </li>
+            <li>
+              <h3>Not claimed as a live test</h3>
+              <p>We did not run the workflows against a live Google, Slack, Gmail or Make account before publication. After import, open each node once to confirm your n8n version kept its credential and column mappings, then send a test to your own email address.</p>
+            </li>
+          </ol>
+
+          <div class="callout note">
+            <span class="callout-label">The 5-minute path through Flowwren</span>
+            <p><strong>1.</strong> Price your volume in the <a href="automation-cost-calculator.html">cost calculator</a> → <strong>2.</strong> download a template on this page → <strong>3.</strong> copy your emails from the <a href="email-scripts.html">email workbench</a> → <strong>4.</strong> tick off the 5-minute setup checklist on the workbench. No account needed for any of it.</p>
+          </div>
+
+          <h2 id="faq">FAQ</h2>
+          <details class="faq">
+            <summary>Are Flowwren templates really free?</summary>
+            <div class="faq-body"><p>Yes. Every template downloads directly from this page with no sign-up, no email address and no account. As of 27 December 2026 Flowwren has no active affiliate links; when an affiliate program approves the site, those links are marked Affiliate and cost you nothing extra.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Do the n8n templates work on both Cloud and self-hosted n8n?</summary>
+            <div class="faq-body"><p>Both JSON files are standard n8n workflow exports built from n8n’s documented node parameters (Webhook, Schedule Trigger, Code, Google Sheets, Gmail, Slack, IF and Respond to Webhook). They import through Workflows, Add workflow, Import from File. They use n8n’s native integration nodes, so they run on n8n Cloud and on self-hosted Community Edition alike — you connect your own credentials after import.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Were these templates tested against a live account before publication?</summary>
+            <div class="faq-body"><p>No — and we say so on every template. The JSON files are syntax-validated: they parse, node IDs are unique, and every connection points to an existing node name. They were built from n8n’s documented node parameters and Make’s documented modules but were not executed against a live Google, Slack, Gmail or Make account before publication. Open each node once after import and run the workflow on test data before switching it on.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Why is the Make.com onboarding template a Markdown checklist instead of a Blueprint JSON?</summary>
+            <div class="faq-body"><p>Make Blueprints are version-specific JSON exports. A hand-written Blueprint copied from text tends to import with broken module IDs and unmapped fields, so we did not ship a file that looks importable but is not. The checklist lists every module, its settings, Router filter values, the sheet schema and the 12-email sequence so you can build the scenario in Make in about 45 to 60 minutes.</p></div>
+          </details>
+
+          <section class="sources" id="sources" aria-label="Sources">
+            <h2>Sources (all checked 27 December 2026)</h2>
+            <ol>
+              <li>n8n nodes documentation — Webhook, Schedule Trigger, Code, Google Sheets, Gmail, Slack, IF, Respond to Webhook — <a href="https://docs.n8n.io/integrations/builtin/core-nodes/" rel="noopener" target="_blank">docs.n8n.io/integrations</a></li>
+              <li>n8n pricing — Cloud Starter €20/€24, Pro €50/€60, Business self-hosted €667/€800, Community Edition — <a href="https://n8n.io/pricing/" rel="noopener" target="_blank">n8n.io/pricing</a></li>
+              <li>n8n Community license (Sustainable Use License) — <a href="https://docs.n8n.io/n8n-community-license" rel="noopener" target="_blank">docs.n8n.io/n8n-community-license</a></li>
+              <li>Make.com pricing — Free/Core/Pro/Teams, credits, limits — <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">make.com/en/pricing</a></li>
+              <li>Make Help — operations and credits, extra credits — <a href="https://help.make.com/operations" rel="noopener" target="_blank">help.make.com/operations</a></li>
+              <li>Kit pricing and Kit Free plan (sequences start on Creator, $33/mo annual) — <a href="https://kit.com/pricing" rel="noopener" target="_blank">kit.com/pricing</a> · <a href="https://help.kit.com/en/articles/16627071-the-kit-free-plan" rel="noopener" target="_blank">help.kit.com</a></li>
+              <li>Hetzner Cloud price list (CX23 €5.49/mo net, Nov 2026) — <a href="https://cloudtally.eu/hetzner-cloud-prices" rel="noopener" target="_blank">cloudtally.eu/hetzner-cloud-prices</a> (third-party tracker)</li>
+            </ol>
+            <p class="src-note">Method: desk research against official pricing pages and node documentation. Templates were syntax-validated but not executed against live accounts before publication. Prices are list prices before tax.</p>
+          </section>
+
+          <div class="author-box">
+            <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#136a5a"/><path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/><circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/></svg>
+            <div>
+              <strong>Flowwren Editorial</strong>
+              <p>AI-assisted drafts reviewed against official vendor pricing pages and node documentation. <a href="../about.html">Read our methodology →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="../articles/automate-invoice-reminders-n8n.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</strong>
+            <span>11 min · 4-stage ladder + starter JSON</span>
+          </a>
+          <a class="related-card" href="../articles/automate-client-onboarding-make.html">
+            <span class="cat-chip workflows">Workflows</span>
+            <strong>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</strong>
+            <span>12 min · 8 credits per client on the free plan</span>
+          </a>
+          <a class="related-card" href="../articles/free-zapier-alternative-self-hosted.html">
+            <span class="cat-chip alternatives">Alternatives</span>
+            <strong>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</strong>
+            <span>14 min · Licenses, limits and hidden costs</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tool-cta-card" aria-labelledby="cta-title">
+        <div>
+          <p class="kicker">Next</p>
+          <h2 id="cta-title">Run the numbers, then paste the emails</h2>
+          <p>The cost calculator shows what your volume costs on Zapier, Make and n8n. The workbench gives you 4-stage invoice reminders, 3 onboarding emails and a saved setup checklist.</p>
+          <p class="small" style="margin-top:10px">Vendor sites (official, no affiliate links active): <a href="https://n8n.io/" data-aff="n8n" target="_blank" rel="noopener">Open n8n.io ↗</a> · <a href="https://www.make.com/en/register" data-aff="make" target="_blank" rel="noopener">Open Make.com ↗</a> · <a href="https://kit.com/" data-aff="kit" target="_blank" rel="noopener">Open Kit.com ↗</a></p>
+        </div>
+        <div class="tool-cta-links">
+          <a class="btn primary" href="automation-cost-calculator.html">Open the calculator →</a>
+          <a class="btn" href="email-scripts.html">Email workbench →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#workflows">Workflows</a></li>
+            <li><a href="../index.html#comparisons">Comparisons</a></li>
+            <li><a href="../index.html#alternatives">Alternatives</a></li>
+            <li><a href="automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="templates.html">Free templates</a></li>
+            <li><a href="email-scripts.html">Email workbench</a></li>
+            <li><a href="../index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="../about.html">About &amp; methodology</a></li>
+            <li><a href="../disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="../feed.xml">RSS feed</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

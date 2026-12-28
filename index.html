@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowwren — Honest automation workflow &amp; pricing guides</title>
+  <meta name="description" content="Flowwren publishes step-by-step automation workflows and pricing breakdowns for small teams — every number checked against the vendor's own pricing page, with the date we checked it.">
+  <link rel="canonical" href="https://flowwren.github.io/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#136a5a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Flowwren RSS feed" href="feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flowwren">
+  <meta property="og:title" content="Flowwren — Honest automation workflow &amp; pricing guides">
+  <meta property="og:description" content="Workflows, comparisons and alternatives for small teams — checked against the vendor's own pricing pages, dated Dec 2026.">
+  <meta property="og:url" content="https://flowwren.github.io/">
+  <meta property="og:image" content="https://flowwren.github.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flowwren — Honest automation workflow &amp; pricing guides">
+  <meta name="twitter:description" content="Workflows, comparisons and alternatives for small teams — checked against the vendor's own pricing pages.">
+  <meta name="twitter:image" content="https://flowwren.github.io/assets/og-default.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{var t=localStorage.getItem('flowwren-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="config.js" defer></script>
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://flowwren.github.io/#website",
+        "url": "https://flowwren.github.io/",
+        "name": "Flowwren",
+        "description": "Independent English-language guides to business automation workflows and SaaS pricing.",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flowwren",
+          "url": "https://flowwren.github.io/"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Flowwren guides — December 2026",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://flowwren.github.io/articles/automate-client-onboarding-make.html", "name": "How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)" },
+          { "@type": "ListItem", "position": 2, "url": "https://flowwren.github.io/articles/free-zapier-alternative-self-hosted.html", "name": "Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)" },
+          { "@type": "ListItem", "position": 3, "url": "https://flowwren.github.io/articles/gohighlevel-alternative-agencies.html", "name": "Cheaper GoHighLevel Alternatives for Small Agencies (2026 Pricing)" },
+          { "@type": "ListItem", "position": 4, "url": "https://flowwren.github.io/articles/automate-invoice-reminders-n8n.html", "name": "How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)" },
+          { "@type": "ListItem", "position": 5, "url": "https://flowwren.github.io/articles/make-vs-zapier-small-business.html", "name": "Make.com vs Zapier for Small Business (Real Pricing & Task Math)" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Free Flowwren tools — December 2026",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://flowwren.github.io/tools/automation-cost-calculator.html", "name": "Automation Cost Calculator — Zapier vs Make vs n8n" },
+          { "@type": "ListItem", "position": 2, "url": "https://flowwren.github.io/tools/templates.html", "name": "Free Automation Templates — n8n Workflows & Make Checklist" },
+          { "@type": "ListItem", "position": 3, "url": "https://flowwren.github.io/tools/email-scripts.html", "name": "Email Scripts Workbench — Invoice Reminders & Client Onboarding" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="disclosure-bar">
+    <div class="container">
+      <span>Reader-supported.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Some outbound links may earn us a commission at no extra cost to you — affiliate links are marked <strong>“Affiliate”</strong>.</span>
+      <a href="disclosure.html">Full disclosure</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Flowwren — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17806d"/><stop offset="1" stop-color="#0c4a3f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+          <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+          <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+          <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+        </svg>
+        <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html#workflows">Workflows</a>
+        <a href="index.html#comparisons">Comparisons</a>
+        <a href="index.html#alternatives">Alternatives</a>
+        <a href="tools/automation-cost-calculator.html">Calculator</a>
+        <a href="tools/templates.html">Templates</a>
+        <a href="tools/email-scripts.html">Workbench</a>
+        <a href="about.html">About</a>
+        <a href="disclosure.html">Disclosure</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Independent automation reviews · Dec 2026</p>
+          <h1 class="hero-title">Automation advice you can <em>check against the invoice.</em></h1>
+          <p class="hero-lead">Step-by-step workflows and straight pricing math for small teams — every number read from the vendor’s own pricing page, with the date we checked it. No fake labs. No affiliate spin.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="tools/automation-cost-calculator.html">Run the cost calculator →</a>
+            <a class="btn" href="tools/templates.html">Free templates ↓</a>
+            <a class="btn" href="tools/email-scripts.html">Email workbench →</a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip"><span class="dot-live" aria-hidden="true"></span> Prices verified 27 Dec 2026</span>
+            <span class="chip">5 deep guides</span>
+            <span class="chip">3 free tools · no sign-up</span>
+            <span class="chip">Zero external trackers</span>
+          </div>
+        </div>
+        <aside class="hero-board" aria-label="Pricing snapshot checked 27 December 2026">
+          <header><span>Price board</span><span>Checked 27 Dec 2026</span></header>
+          <div class="board-row">
+            <div class="board-name">Make Core <small>10,000 credits/mo</small></div>
+            <div class="board-price">$12/mo<small> annual</small></div>
+          </div>
+          <div class="board-row">
+            <div class="board-name">Zapier Professional <small>750 tasks/mo</small></div>
+            <div class="board-price">$19.99/mo<small> annual</small></div>
+          </div>
+          <div class="board-row">
+            <div class="board-name">n8n Cloud Starter <small>2,500 executions/mo</small></div>
+            <div class="board-price">€20/mo<small> annual</small></div>
+          </div>
+          <div class="board-row">
+            <div class="board-name">GoHighLevel Starter <small>3 sub-accounts</small></div>
+            <div class="board-price">$97/mo</div>
+          </div>
+          <footer>Official vendor pricing pages, USD/EUR, before tax. Self-hosted n8n Community Edition is €0 software.</footer>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" aria-labelledby="featured-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Featured comparison</p>
+            <h2 id="featured-title">The pricing question readers ask most</h2>
+          </div>
+        </div>
+        <a class="featured" href="articles/make-vs-zapier-small-business.html">
+          <div class="featured-main">
+            <div class="meta-row">
+              <span class="cat-chip compare">Comparisons</span>
+              <span>Updated 27 Dec 2026</span>
+              <span>· 12 min read</span>
+            </div>
+            <h3>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</h3>
+            <p>Tasks, credits and executions are not the same unit — so sticker prices lie. We convert both tools to the same 4-action workflow at 1,000 and 10,000 runs a month, add n8n to the table, and show where each one stops being the cheaper choice.</p>
+            <span class="btn primary">Read the pricing math →</span>
+          </div>
+          <div class="featured-side" aria-hidden="true">
+            <div>
+              <div class="side-label">Same workflow · 4 actions</div>
+              <ul>
+                <li>1,000 runs/mo: Zapier $89 vs Make $12</li>
+                <li>10,000 runs/mo: Zapier $289 vs Make $72</li>
+                <li>n8n Cloud: 1 run = 1 execution, €20–50/mo</li>
+                <li>Where Zapier still wins — honestly</li>
+              </ul>
+            </div>
+            <span class="side-foot">Check the math →</span>
+          </div>
+        </a>
+      </section>
+
+      <span id="tools" class="anchor-point" aria-hidden="true"></span>
+      <section class="section" aria-labelledby="tools-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Free tools · no sign-up</p>
+            <h2 id="tools-title">Do the job here, not just read about it</h2>
+            <p>Price your workflow, download a starter template, copy ready-made client emails and tick off the setup list — everything runs in your browser.</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <a class="tool-card" href="tools/automation-cost-calculator.html">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 19h4"/></svg></span>
+            <span class="tool-kicker">Interactive calculator</span>
+            <h3>Automation Cost Calculator</h3>
+            <p>Zapier vs Make.com vs n8n Cloud vs self-hosted n8n at your own monthly runs and steps — live bars, annual savings and every assumption shown.</p>
+            <span class="tool-foot">Price your workflow →</span>
+          </a>
+          <a class="tool-card" href="tools/templates.html">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span>
+            <span class="tool-kicker">Free downloads</span>
+            <h3>Free Templates Hub</h3>
+            <p>Two downloadable n8n starter workflows (invoice reminders; lead capture to Sheets, Slack and Gmail) plus the Make.com onboarding checklist.</p>
+            <span class="tool-foot">Browse the templates ↓</span>
+          </a>
+          <a class="tool-card" href="tools/email-scripts.html">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span class="tool-kicker">Copy-paste workbench</span>
+            <h3>Email Scripts Workbench</h3>
+            <p>A 4-stage invoice reminder ladder (Friendly or Firm), 3 onboarding welcome emails, 1-click copy and a saved 5-Minute Workflow Setup checklist.</p>
+            <span class="tool-foot">Open the workbench →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="guides-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">All guides</p>
+            <h2 id="guides-title">Workflows, comparisons &amp; alternatives</h2>
+            <p>Filter by what you are trying to decide. Every guide carries a verification box and a source list.</p>
+          </div>
+        </div>
+
+        <span id="workflows" class="anchor-point" aria-hidden="true"></span>
+        <span id="comparisons" class="anchor-point" aria-hidden="true"></span>
+        <span id="alternatives" class="anchor-point" aria-hidden="true"></span>
+        <div class="filter-bar" role="group" aria-label="Filter guides by category">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="workflows" aria-pressed="false">Workflows</button>
+          <button class="filter-btn" type="button" data-filter="comparisons" aria-pressed="false">Comparisons</button>
+          <button class="filter-btn" type="button" data-filter="alternatives" aria-pressed="false">Alternatives</button>
+          <span class="filter-count" aria-live="polite">5 of 5 guides</span>
+        </div>
+
+        <div class="post-grid">
+          <a class="post-card" href="articles/automate-client-onboarding-make.html" data-cat="workflows">
+            <div class="meta-row"><span class="cat-chip workflows">Workflows</span><span>12 min</span></div>
+            <h3>How to Automate Client Onboarding with Make.com (Step-by-Step Blueprint)</h3>
+            <p>A 9-module onboarding scenario on Make’s free plan: intake form → client tracker → Drive folder → welcome email → team alert. Includes credit math and a 12-email sequence — plus the Kit Free catch most guides skip.</p>
+            <div class="card-foot">
+              <span class="verdict-line">Free plan fits 1–2 active scenarios · Core $12/mo</span>
+              <span class="read-link">Read →</span>
+            </div>
+          </a>
+
+          <a class="post-card" href="articles/free-zapier-alternative-self-hosted.html" data-cat="alternatives">
+            <div class="meta-row"><span class="cat-chip alternatives">Alternatives</span><span>14 min</span></div>
+            <h3>Best Free Self-Hosted Zapier Alternatives in 2026 (Honest Breakdown)</h3>
+            <p>Six self-hosted tools compared on license, free limits, real server cost and the maintenance nobody mentions — n8n, Activepieces, Windmill, Node-RED, Kestra and Huginn. Automatisch explained as a “don’t start here”.</p>
+            <div class="card-foot">
+              <span class="verdict-line">n8n for SaaS breadth · Activepieces for a true MIT core</span>
+              <span class="read-link">Read →</span>
+            </div>
+          </a>
+
+          <a class="post-card" href="articles/gohighlevel-alternative-agencies.html" data-cat="alternatives">
+            <div class="meta-row"><span class="cat-chip alternatives">Alternatives</span><span>13 min</span></div>
+            <h3>Cheaper GoHighLevel Alternatives for Small Agencies (2026 Pricing)</h3>
+            <p>GoHighLevel starts at $97/mo. Here is what five alternatives actually cost a 3-client agency once usage fees are counted — Systeme.io, HubSpot, ActiveCampaign, Zoho CRM and DashClicks — and exactly what you give up.</p>
+            <div class="card-foot">
+              <span class="verdict-line">Systeme.io from $17/mo · HubSpot $15/seat · Zoho free for 3</span>
+              <span class="read-link">Read →</span>
+            </div>
+          </a>
+
+          <a class="post-card" href="articles/automate-invoice-reminders-n8n.html" data-cat="workflows">
+            <div class="meta-row"><span class="cat-chip workflows">Workflows</span><span>11 min</span></div>
+            <h3>How to Automate Invoice Reminders with n8n (Zero Monthly SaaS)</h3>
+            <p>A 4-stage reminder ladder (due day, +3, +7, +14) built from Google Sheets, a Code node and Gmail. Includes a downloadable starter workflow JSON, the sheet columns, and when a €0.69/1,000-email bill beats a subscription.</p>
+            <div class="card-foot">
+              <span class="verdict-line">€0 software + ~€4.50–6/mo VPS · Cloud €20/mo</span>
+              <span class="read-link">Read →</span>
+            </div>
+          </a>
+
+          <a class="post-card" href="articles/make-vs-zapier-small-business.html" data-cat="comparisons">
+            <div class="meta-row"><span class="cat-chip compare">Comparisons</span><span>12 min</span></div>
+            <h3>Make.com vs Zapier for Small Business (Real Pricing &amp; Task Math)</h3>
+            <p>Zapier counts successful actions as tasks; Make counts every module run as a credit; n8n counts a whole workflow run as one execution. Same workflow, same volume — here is the monthly bill for each, plus the fee traps to check before you pick.</p>
+            <div class="card-foot">
+              <span class="verdict-line">Make is 75–86% cheaper at 1k–10k runs · Zapier wins on ease</span>
+              <span class="read-link">Read →</span>
+            </div>
+          </a>
+        </div>
+        <p class="empty-state">No guides in this category yet. Choose “All” to see every guide.</p>
+      </section>
+
+      <section class="trust-strip" aria-labelledby="trust-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">How Flowwren works</p>
+            <h2 id="trust-title">Why you can check our numbers</h2>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <span class="num">01</span>
+            <h3>Vendor pages, not press releases</h3>
+            <p>Every price, limit and usage fee is read from the provider’s own pricing page on the date stamped on the article. Third-party figures are labelled and kept out of the math.</p>
+          </div>
+          <div class="trust-item">
+            <span class="num">02</span>
+            <h3>AI-assisted, editorially checked</h3>
+            <p>Guides are drafted with AI assistance and reviewed line-by-line against the source pages. We do not invent “we tested it for 30 days” stories we cannot back up.</p>
+          </div>
+          <div class="trust-item">
+            <span class="num">03</span>
+            <h3>Marked, honest disclosure</h3>
+            <p>Some outbound links may become affiliate links. They are tagged “Affiliate” on the page, cost you nothing extra, and never change a verdict or a table order.</p>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:18px">Read the full <a href="about.html">methodology and editorial standards</a> or our <a href="disclosure.html">FTC affiliate disclosure</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Flowwren — home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="#136a5a"/>
+              <path d="M14 42 C22 25 39 17 52 19 C46 23 42 27 40 32 C44 31 47 32 50 34 C41 35 34 40 28 48 C26 42 21 38 16 37 Z" fill="#f7f4ee"/>
+              <path d="M51 19 L59 17 L53 23 Z" fill="#f08f62"/>
+              <circle cx="44" cy="23.5" r="1.7" fill="#0c4a3f"/>
+            </svg>
+            <span class="brand-text">Flowwren<small>Independent automation reviews</small></span>
+          </a>
+          <p>Workflow blueprints and pricing breakdowns for small teams. Every number checked against the vendor’s own pricing page — with the date we checked it.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#workflows">Workflows</a></li>
+            <li><a href="index.html#comparisons">Comparisons</a></li>
+            <li><a href="index.html#alternatives">Alternatives</a></li>
+            <li><a href="tools/automation-cost-calculator.html">Cost calculator</a></li>
+            <li><a href="tools/templates.html">Free templates</a></li>
+            <li><a href="tools/email-scripts.html">Email workbench</a></li>
+            <li><a href="index.html#guides-title">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="about.html">About &amp; methodology</a></li>
+            <li><a href="disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io/issues" data-contact-link>Contact (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Feeds</h4>
+          <ul>
+            <li><a href="feed.xml">RSS feed</a></li>
+            <li><a href="sitemap.xml">Sitemap</a></li>
+            <li><a href="https://github.com/flowwren/flowwren.github.io" data-repo-link>Source on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Flowwren · Independent editorial site</span>
+        <span>Prices verified 27 Dec 2026 · No cookies · No analytics scripts</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
